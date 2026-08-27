@@ -47,6 +47,7 @@ Detailed implementation patterns and examples are in these files — read the re
 - [reference/DomainService.md](reference/DomainService.md) — Domain service/manager classes
 - [reference/ReferenceLists.md](reference/ReferenceLists.md) — Code-based (enum) and data-based reference lists, **including API-based creation**
 - [reference/DatabaseMigrations.md](reference/DatabaseMigrations.md) — FluentMigrator migrations, table/column naming, examples
+- [reference/ModuleAutoInstaller.md](reference/ModuleAutoInstaller.md) — Resolving compatible versions and installing selected Shesha/Boxfusion NuGet modules (PackageReference, `Directory.Build.props`, `WebCoreModule` `DependsOn`)
 
 ## Module Registry Search - Domain Entity Reference
 
@@ -117,9 +118,9 @@ Do **not** silently decide for yourself which modules are "relevant" based on sc
 
 1. Drop two kinds of rows before presenting: (a) **any test-only module** — judge this by what the module actually is (its name, description, entities), not a fixed keyword list; if it exists to support testing rather than to be reused in a real domain, drop it, **no exception, ever** — not even for core Shesha modules; (b) modules with **weak reasoning** — the Reason you'd write is tenuous/generic, not a real overlap with the query, so the module wouldn't make sense to a reader of the list. **Exception to (b) only**: never drop a core Shesha module (`Shesha`, `Shesha.*`) for weak reasoning alone — keep those even when the match is weak, since they're foundational and worth surfacing. That exception never overrides (a): a Shesha test module is still dropped.
 2. Present the remaining modules as a single **markdown table** — not as bullets or prose. Columns: Module, Score, Entities, Enums, What it does, Reason. Keep "What it does" and "Reason" each to a short phrase (≤12 words) so the table stays a table and doesn't wrap into multi-line prose per cell. Reason is *why this specific module matched the query* (e.g. which of its entities/enums/apis names or description text overlap with what's being built) — write it fresh per module relative to the current query, don't just repeat "What it does". Note below the table how many rows were dropped and why (e.g. "N test-only modules and M weak/unrelated matches omitted").
-3. Ask the user which of these are relevant to what's being built, using a multi-select question (tick the ones to reuse/reference; none is a valid answer).
+3. Ask the user which of these are relevant to what's being built, using a multi-select question (tick the ones to reuse/reference; none is a valid answer). The options offered **must cover every module row in the table** — none silently left out. The multi-select tool itself caps out at a handful of options per call, so when the table has more rows than one call can hold, issue **multiple multi-select questions back to back** (batches of the table's rows) until every module has appeared in one of them, then combine the picks across batches before continuing.
 4. Wait for the user's selection before continuing — do not proceed on an assumed or default selection.
-5. Only after the user submits their picks, use the selected modules' `entities`/`enums`/`apis`/`settings` to inform entity design, and resume the rest of the workflow (New Entity / Entity Update) with that context.
+5. Only after the user submits their picks, check whether each picked module is already referenced in this project (`PackageReference` or `ProjectReference`). For any that aren't, run the [Module Auto-Installer](reference/ModuleAutoInstaller.md) before proceeding. Then use the selected modules' `entities`/`enums`/`apis`/`settings` to inform entity design, and resume the rest of the workflow (New Entity / Entity Update) with that context.
 
 If the user ticks nothing, treat that as explicit confirmation that nothing existing is reusable, and proceed to create new entities from scratch.
 
