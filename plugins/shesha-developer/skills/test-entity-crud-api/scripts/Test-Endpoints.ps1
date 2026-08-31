@@ -32,7 +32,11 @@ function Get-TruncatedError {
 # which scans the Domain folder for entity classes with [Entity] attribute.
 # Run with -UpdateEntities flag to scan the Domain folder and update this list
 $Entities = @(
-    @{ Type = "PLACEHOLDER"; Name = "PLACEHOLDER" }
+    @{ Type = "Boxfusion.SkillTest.Domain.AdministrativeAreas.AdministrativeArea"; Name = "AdministrativeArea" }
+    @{ Type = "Boxfusion.SkillTest.Domain.RoadSegments.PavedRoadSegment"; Name = "PavedRoadSegment" }
+    @{ Type = "Boxfusion.SkillTest.Domain.AssetManagementPlans.RoadAssetManagementPlan"; Name = "RoadAssetManagementP" }
+    @{ Type = "Boxfusion.SkillTest.Domain.RoadSegments.TrafficCount"; Name = "TrafficCount" }
+    @{ Type = "Boxfusion.SkillTest.Domain.RoadSegments.UnpavedRoadSegment"; Name = "UnpavedRoadSegment" }
 )
 
 if ($Entities.Count -eq 0 -or ($Entities.Count -eq 1 -and $Entities[0].Type -eq "PLACEHOLDER")) {
