@@ -1,0 +1,91 @@
+{
+  "id": "Boxfusion.SheshaFunctionalTests.Common/mobile-e2e-details-subform",
+  "module": "Boxfusion.SheshaFunctionalTests.Common",
+  "name": "mobile-e2e-details-subform",
+  "label": "E2E Member contact",
+  "description": "Mobile E2E: E2E Member contact",
+  "versionNo": 1,
+  "versionStatus": 3,
+  "modelType": "Boxfusion.SheshaFunctionalTests.Common.Domain.Domain.Member",
+  "markup": {
+    "components": [
+      {
+        "id": "subFormCard",
+        "type": "container",
+        "propertyName": "subFormCard",
+        "componentName": "subFormCard",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 6,
+        "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+        "components": [
+          {
+            "id": "emailAddress1",
+            "type": "textField",
+            "propertyName": "emailAddress1",
+            "componentName": "emailAddress1",
+            "label": "Email",
+            "labelAlign": "right",
+            "parentId": "subFormCard",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 5,
+            "textType": "email",
+            "editMode": "readOnly"
+          },
+          {
+            "id": "mobileNumber1",
+            "type": "textField",
+            "propertyName": "mobileNumber1",
+            "componentName": "mobileNumber1",
+            "label": "Mobile",
+            "labelAlign": "right",
+            "parentId": "subFormCard",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 5,
+            "textType": "text",
+            "editMode": "readOnly"
+          },
+          {
+            "id": "subFormHint",
+            "type": "text",
+            "propertyName": "subFormHint",
+            "componentName": "subFormHint",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "subFormCard",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 2,
+            "contentDisplay": "content",
+            "textType": "span",
+            "style": "return { fontSize: 12, color: '#6B7280' };",
+            "padding": "none",
+            "content": "Rendered by a sub form sharing the parent form\u2019s data."
+          }
+        ],
+        "direction": "vertical",
+        "justifyContent": "left"
+      }
+    ],
+    "formSettings": {
+      "layout": "horizontal",
+      "colon": true,
+      "labelCol": {
+        "span": 6
+      },
+      "wrapperCol": {
+        "span": 18
+      },
+      "version": 7,
+      "access": null,
+      "permissions": null,
+      "dataLoaderType": "none",
+      "dataSubmitterType": "none"
+    }
+  }
+}

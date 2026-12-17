@@ -1,0 +1,300 @@
+{
+  "id": "Boxfusion.SheshaFunctionalTests.Common/mobile-e2e-home",
+  "module": "Boxfusion.SheshaFunctionalTests.Common",
+  "name": "mobile-e2e-home",
+  "label": "E2E Home",
+  "description": "Mobile E2E: E2E Home",
+  "versionNo": 1,
+  "versionStatus": 3,
+  "modelType": null,
+  "markup": {
+    "components": [
+      {
+        "id": "screen",
+        "type": "container",
+        "propertyName": "screen",
+        "componentName": "screen",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 6,
+        "style": "return { flex: 1, paddingTop: 16, gap: 16 };",
+        "components": [
+          {
+            "id": "intro",
+            "type": "container",
+            "propertyName": "intro",
+            "componentName": "intro",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { paddingHorizontal: 16, gap: 2 };",
+            "components": [
+              {
+                "id": "title",
+                "type": "text",
+                "propertyName": "title",
+                "componentName": "title",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "intro",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "Mobile E2E",
+                "style": "return { fontSize: 22, fontWeight: '700', marginBottom: 2 };",
+                "padding": "none"
+              },
+              {
+                "id": "titleLead",
+                "type": "text",
+                "propertyName": "titleLead",
+                "componentName": "titleLead",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "intro",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "Each tile opens one area of the suite. Two tiles below are deliberately withheld — one by permission, one by markup.",
+                "style": "return { fontSize: 13, color: '#6B7280', lineHeight: 18 };",
+                "padding": "none"
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "menu",
+            "type": "tileMenu",
+            "propertyName": "menu",
+            "componentName": "menu",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "columns": 2,
+            "size": "medium",
+            "items": [
+              {
+                "id": "tile-tileInputs",
+                "itemType": "item",
+                "sortOrder": 0,
+                "name": "tileInputs",
+                "label": "Inputs",
+                "itemSubType": "button",
+                "buttonType": "link",
+                "editMode": "inherited",
+                "icon": "FormOutlined",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Navigate",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "navigationType": "form",
+                    "formId": {
+                      "name": "mobile-e2e-inputs",
+                      "module": "Boxfusion.SheshaFunctionalTests.Common"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "tile-tileVisibility",
+                "itemType": "item",
+                "sortOrder": 1,
+                "name": "tileVisibility",
+                "label": "Visibility",
+                "itemSubType": "button",
+                "buttonType": "link",
+                "editMode": "inherited",
+                "icon": "EyeOutlined",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Navigate",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "navigationType": "form",
+                    "formId": {
+                      "name": "mobile-e2e-visibility",
+                      "module": "Boxfusion.SheshaFunctionalTests.Common"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "tile-tileScripts",
+                "itemType": "item",
+                "sortOrder": 2,
+                "name": "tileScripts",
+                "label": "Scripts",
+                "itemSubType": "button",
+                "buttonType": "link",
+                "editMode": "inherited",
+                "icon": "CodeOutlined",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Navigate",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "navigationType": "form",
+                    "formId": {
+                      "name": "mobile-e2e-scripts",
+                      "module": "Boxfusion.SheshaFunctionalTests.Common"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "tile-tileNavigation",
+                "itemType": "item",
+                "sortOrder": 3,
+                "name": "tileNavigation",
+                "label": "Navigation",
+                "itemSubType": "button",
+                "buttonType": "link",
+                "editMode": "inherited",
+                "icon": "BranchesOutlined",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Navigate",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "navigationType": "form",
+                    "formId": {
+                      "name": "mobile-e2e-navigation",
+                      "module": "Boxfusion.SheshaFunctionalTests.Common"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "tile-tileActions",
+                "itemType": "item",
+                "sortOrder": 4,
+                "name": "tileActions",
+                "label": "Actions",
+                "itemSubType": "button",
+                "buttonType": "link",
+                "editMode": "inherited",
+                "icon": "PlayCircleOutlined",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Navigate",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "navigationType": "form",
+                    "formId": {
+                      "name": "mobile-e2e-actions",
+                      "module": "Boxfusion.SheshaFunctionalTests.Common"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "tile-tileList",
+                "itemType": "item",
+                "sortOrder": 5,
+                "name": "tileList",
+                "label": "Members",
+                "itemSubType": "button",
+                "buttonType": "link",
+                "editMode": "inherited",
+                "icon": "UnorderedListOutlined",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Navigate",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "navigationType": "form",
+                    "formId": {
+                      "name": "mobile-e2e-list",
+                      "module": "Boxfusion.SheshaFunctionalTests.Common"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "tile-tileSecret",
+                "itemType": "item",
+                "sortOrder": 6,
+                "name": "tileSecret",
+                "label": "Restricted",
+                "itemSubType": "button",
+                "buttonType": "link",
+                "editMode": "inherited",
+                "icon": "LockOutlined",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Navigate",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "navigationType": "form",
+                    "formId": {
+                      "name": "mobile-e2e-inputs",
+                      "module": "Boxfusion.SheshaFunctionalTests.Common"
+                    }
+                  }
+                },
+                "permissions": [
+                  "MobileE2E.NeverGranted"
+                ]
+              },
+              {
+                "id": "tile-tileHidden",
+                "itemType": "item",
+                "sortOrder": 7,
+                "name": "tileHidden",
+                "label": "Hidden",
+                "itemSubType": "button",
+                "buttonType": "link",
+                "editMode": "inherited",
+                "icon": "StopOutlined",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Navigate",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "navigationType": "form",
+                    "formId": {
+                      "name": "mobile-e2e-inputs",
+                      "module": "Boxfusion.SheshaFunctionalTests.Common"
+                    }
+                  }
+                },
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "direction": "vertical",
+        "justifyContent": "left"
+      }
+    ],
+    "formSettings": {
+      "layout": "horizontal",
+      "colon": true,
+      "labelCol": {
+        "span": 6
+      },
+      "wrapperCol": {
+        "span": 18
+      },
+      "version": 7,
+      "access": null,
+      "permissions": null,
+      "dataLoaderType": "none",
+      "dataSubmitterType": "none"
+    }
+  }
+}

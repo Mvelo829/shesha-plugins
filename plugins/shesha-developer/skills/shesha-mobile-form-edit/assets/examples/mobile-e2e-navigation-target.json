@@ -1,0 +1,224 @@
+{
+  "id": "Boxfusion.SheshaFunctionalTests.Common/mobile-e2e-navigation-target",
+  "module": "Boxfusion.SheshaFunctionalTests.Common",
+  "name": "mobile-e2e-navigation-target",
+  "label": "E2E Navigation target",
+  "description": "Mobile E2E: E2E Navigation target",
+  "versionNo": 1,
+  "versionStatus": 3,
+  "modelType": null,
+  "markup": {
+    "components": [
+      {
+        "id": "screen",
+        "type": "container",
+        "propertyName": "screen",
+        "componentName": "screen",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 6,
+        "style": "return { flex: 1, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 28, gap: 14 };",
+        "components": [
+          {
+            "id": "title",
+            "type": "text",
+            "propertyName": "title",
+            "componentName": "title",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 2,
+            "contentDisplay": "content",
+            "textType": "span",
+            "content": "Received parameters",
+            "style": "return { fontSize: 22, fontWeight: '700', marginBottom: 2 };",
+            "padding": "none"
+          },
+          {
+            "id": "titleLead",
+            "type": "text",
+            "propertyName": "titleLead",
+            "componentName": "titleLead",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 2,
+            "contentDisplay": "content",
+            "textType": "span",
+            "content": "Rendered straight from form data \u2014 whatever navigation passed in.",
+            "style": "return { fontSize: 13, color: '#6B7280', lineHeight: 18 };",
+            "padding": "none"
+          },
+          {
+            "id": "card",
+            "type": "container",
+            "propertyName": "card",
+            "componentName": "card",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+            "components": [
+              {
+                "id": "gotReferenceCaption",
+                "type": "text",
+                "propertyName": "gotReferenceCaption",
+                "componentName": "gotReferenceCaption",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "card",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "reference",
+                "style": "return { fontSize: 12, color: '#6B7280' };",
+                "padding": "none"
+              },
+              {
+                "id": "gotReference",
+                "type": "text",
+                "propertyName": "gotReference",
+                "componentName": "gotReference",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "card",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "{{data.reference}}",
+                "style": "return { fontSize: 15, fontWeight: '600' };",
+                "padding": "none"
+              },
+              {
+                "id": "gotNoteCaption",
+                "type": "text",
+                "propertyName": "gotNoteCaption",
+                "componentName": "gotNoteCaption",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "card",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "note",
+                "style": "return { fontSize: 12, color: '#6B7280' };",
+                "padding": "none"
+              },
+              {
+                "id": "gotNote",
+                "type": "text",
+                "propertyName": "gotNote",
+                "componentName": "gotNote",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "card",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "{{data.note}}",
+                "style": "return { fontSize: 15, fontWeight: '600' };",
+                "padding": "none"
+              },
+              {
+                "id": "noParams",
+                "type": "text",
+                "propertyName": "noParams",
+                "componentName": "noParams",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "card",
+                "hidden": {
+                  "_mode": "code",
+                  "_code": "return !!data?.reference;",
+                  "_value": false
+                },
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "style": "return { fontSize: 12, color: '#6B7280' };",
+                "padding": "none",
+                "content": "Nothing was passed to this screen."
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "targetButtons",
+            "type": "buttonGroup",
+            "propertyName": "targetButtons",
+            "componentName": "targetButtons",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 10,
+            "isInline": true,
+            "items": [
+              {
+                "id": "btn-btnBack",
+                "itemType": "item",
+                "sortOrder": 0,
+                "name": "btnBack",
+                "label": "Back",
+                "itemSubType": "button",
+                "buttonType": "default",
+                "editMode": "inherited",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Navigate",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "navigationType": "form",
+                    "formId": {
+                      "name": "mobile-e2e-navigation",
+                      "module": "Boxfusion.SheshaFunctionalTests.Common"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "vertical",
+        "justifyContent": "left",
+        "overflow": "scroll"
+      }
+    ],
+    "formSettings": {
+      "layout": "horizontal",
+      "colon": true,
+      "labelCol": {
+        "span": 6
+      },
+      "wrapperCol": {
+        "span": 18
+      },
+      "version": 7,
+      "access": null,
+      "permissions": null,
+      "dataLoaderType": "none",
+      "dataSubmitterType": "none"
+    }
+  }
+}

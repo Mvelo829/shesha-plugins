@@ -1,0 +1,172 @@
+{
+  "id": "__MODULE__/__ROW_FORM__",
+  "module": "__MODULE__",
+  "name": "__ROW_FORM__",
+  "label": "__ROW_TITLE__",
+  "description": "Mobile list row template",
+  "versionNo": 1,
+  "versionStatus": 3,
+  "modelType": "__ENTITY_CLASS__",
+  "markup": {
+    "components": [
+      {
+        "id": "row",
+        "type": "container",
+        "propertyName": "row",
+        "componentName": "row",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 6,
+        "style": "return { marginHorizontal: 16, marginTop: 10, padding: 14, borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, gap: 6 };",
+        "components": [
+          {
+            "id": "rowTop",
+            "type": "container",
+            "propertyName": "rowTop",
+            "componentName": "rowTop",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "row",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 };",
+            "components": [
+              {
+                "id": "rowMain",
+                "type": "container",
+                "propertyName": "rowMain",
+                "componentName": "rowMain",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "rowTop",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 6,
+                "style": "return { flex: 1, gap: 3 };",
+                "components": [
+                  {
+                    "id": "fullName",
+                    "type": "text",
+                    "propertyName": "fullName",
+                    "componentName": "fullName",
+                    "label": "",
+                    "labelAlign": "right",
+                    "parentId": "rowMain",
+                    "hidden": false,
+                    "isDynamic": false,
+                    "version": 2,
+                    "contentDisplay": "content",
+                    "textType": "span",
+                    "style": "return { fontSize: 15.5, fontWeight: '600', lineHeight: 21 };",
+                    "padding": "none",
+                    "content": "{{{firstName}}} {{{lastName}}}"
+                  },
+                  {
+                    "id": "emailAddress1",
+                    "type": "text",
+                    "propertyName": "emailAddress1",
+                    "componentName": "emailAddress1",
+                    "label": "",
+                    "labelAlign": "right",
+                    "parentId": "rowMain",
+                    "hidden": {
+                      "_mode": "code",
+                      "_code": "const has = (v) => String(v ?? '').trim().length > 0;\nreturn !has(data?.emailAddress1);",
+                      "_value": false
+                    },
+                    "isDynamic": false,
+                    "version": 2,
+                    "contentDisplay": "content",
+                    "textType": "span",
+                    "style": "return { fontSize: 12.5, color: '#6B7280' };",
+                    "padding": "none",
+                    "content": "{{{emailAddress1}}}"
+                  }
+                ],
+                "direction": "vertical",
+                "justifyContent": "left"
+              },
+              {
+                "id": "membershipStatus",
+                "type": "statusTag",
+                "propertyName": "membershipStatus",
+                "componentName": "membershipStatus",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "rowTop",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "valueSource": "form",
+                "hideLabel": true,
+                "mappings": "{\n  \"mapping\": [\n    {\n      \"code\": 0,\n      \"text\": \"Not Started\",\n      \"color\": \"#9CA3AF\"\n    },\n    {\n      \"code\": 1,\n      \"text\": \"In Progress\",\n      \"color\": \"#F59E0B\"\n    },\n    {\n      \"code\": 2,\n      \"text\": \"Active\",\n      \"color\": \"#16A34A\"\n    },\n    {\n      \"code\": 3,\n      \"text\": \"Cancelled\",\n      \"color\": \"#DC2626\"\n    }\n  ]\n}",
+                "style": "return { fontSize: 11, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 };"
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "rowMeta",
+            "type": "container",
+            "propertyName": "rowMeta",
+            "componentName": "rowMeta",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "row",
+            "hidden": {
+              "_mode": "code",
+              "_code": "const has = (v) => String(v ?? '').trim().length > 0;\nreturn !has(data?.membershipNumber);",
+              "_value": false
+            },
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4, paddingTop: 8, borderTopWidth: 1, borderTopColor: '#E5E7EB' };",
+            "components": [
+              {
+                "id": "memberMeta",
+                "type": "text",
+                "propertyName": "memberMeta",
+                "componentName": "memberMeta",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "rowMeta",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "style": "return { fontSize: 11.5, color: '#9CA3AF' };",
+                "padding": "none",
+                "content": "Member no. {{{membershipNumber}}}"
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          }
+        ],
+        "direction": "vertical",
+        "justifyContent": "left"
+      }
+    ],
+    "formSettings": {
+      "layout": "horizontal",
+      "colon": true,
+      "labelCol": {
+        "span": 6
+      },
+      "wrapperCol": {
+        "span": 18
+      },
+      "version": 7,
+      "access": null,
+      "permissions": null,
+      "dataLoaderType": "none",
+      "dataSubmitterType": "none"
+    }
+  }
+}

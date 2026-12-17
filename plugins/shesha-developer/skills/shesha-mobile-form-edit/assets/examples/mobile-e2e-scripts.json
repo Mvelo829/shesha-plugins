@@ -1,0 +1,383 @@
+{
+  "id": "Boxfusion.SheshaFunctionalTests.Common/mobile-e2e-scripts",
+  "module": "Boxfusion.SheshaFunctionalTests.Common",
+  "name": "mobile-e2e-scripts",
+  "label": "E2E Scripts",
+  "description": "Mobile E2E: E2E Scripts",
+  "versionNo": 1,
+  "versionStatus": 3,
+  "modelType": null,
+  "markup": {
+    "components": [
+      {
+        "id": "screen",
+        "type": "container",
+        "propertyName": "screen",
+        "componentName": "screen",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 6,
+        "style": "return { flex: 1, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 28, gap: 14 };",
+        "components": [
+          {
+            "id": "title",
+            "type": "text",
+            "propertyName": "title",
+            "componentName": "title",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 2,
+            "contentDisplay": "content",
+            "textType": "span",
+            "content": "Scripts",
+            "style": "return { fontSize: 22, fontWeight: '700', marginBottom: 2 };",
+            "padding": "none"
+          },
+          {
+            "id": "titleLead",
+            "type": "text",
+            "propertyName": "titleLead",
+            "componentName": "titleLead",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 2,
+            "contentDisplay": "content",
+            "textType": "span",
+            "content": "Expressions writing to form state, computing content and returning styles.",
+            "style": "return { fontSize: 13, color: '#6B7280', lineHeight: 18 };",
+            "padding": "none"
+          },
+          {
+            "id": "sepWrite",
+            "type": "sectionSeparator",
+            "propertyName": "sepWrite",
+            "componentName": "sepWrite",
+            "label": "Writing to form state",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 0,
+            "showLabel": true
+          },
+          {
+            "id": "writeCard",
+            "type": "container",
+            "propertyName": "writeCard",
+            "componentName": "writeCard",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+            "components": [
+              {
+                "id": "source",
+                "type": "textField",
+                "propertyName": "source",
+                "componentName": "source",
+                "label": "Source",
+                "labelAlign": "right",
+                "parentId": "writeCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 5,
+                "textType": "text",
+                "placeholder": "type anything",
+                "onChangeCustom": "form.setFieldValue('mirrored', (value ?? '').toUpperCase());"
+              },
+              {
+                "id": "mirroredCaption",
+                "type": "text",
+                "propertyName": "mirroredCaption",
+                "componentName": "mirroredCaption",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "writeCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "Mirrored by onChangeCustom",
+                "style": "return { fontSize: 12, color: '#6B7280' };",
+                "padding": "none"
+              },
+              {
+                "id": "mirrored",
+                "type": "text",
+                "propertyName": "mirrored",
+                "componentName": "mirrored",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "writeCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "{{data.mirrored}}",
+                "style": "return { fontSize: 15, fontWeight: '600' };",
+                "padding": "none"
+              },
+              {
+                "id": "computedCaption",
+                "type": "text",
+                "propertyName": "computedCaption",
+                "componentName": "computedCaption",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "writeCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "Computed length",
+                "style": "return { fontSize: 12, color: '#6B7280' };",
+                "padding": "none"
+              },
+              {
+                "id": "computed",
+                "type": "text",
+                "propertyName": "computed",
+                "componentName": "computed",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "writeCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "{{data.source.length}} character(s)",
+                "style": "return { fontSize: 15, fontWeight: '600' };",
+                "padding": "none"
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "sepActions",
+            "type": "sectionSeparator",
+            "propertyName": "sepActions",
+            "componentName": "sepActions",
+            "label": "Script actions",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 0,
+            "showLabel": true
+          },
+          {
+            "id": "actionCard",
+            "type": "container",
+            "propertyName": "actionCard",
+            "componentName": "actionCard",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+            "components": [
+              {
+                "id": "scriptResultCaption",
+                "type": "text",
+                "propertyName": "scriptResultCaption",
+                "componentName": "scriptResultCaption",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "actionCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "Last script result",
+                "style": "return { fontSize: 12, color: '#6B7280' };",
+                "padding": "none"
+              },
+              {
+                "id": "scriptResult",
+                "type": "text",
+                "propertyName": "scriptResult",
+                "componentName": "scriptResult",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "actionCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "{{data.scriptResult}}",
+                "style": "return { fontSize: 15, fontWeight: '600' };",
+                "padding": "none"
+              },
+              {
+                "id": "scriptButtons",
+                "type": "buttonGroup",
+                "propertyName": "scriptButtons",
+                "componentName": "scriptButtons",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "actionCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 10,
+                "isInline": true,
+                "items": [
+                  {
+                    "id": "btn-btnSetOne",
+                    "itemType": "item",
+                    "sortOrder": 0,
+                    "name": "btnSetOne",
+                    "label": "setFieldValue",
+                    "itemSubType": "button",
+                    "buttonType": "default",
+                    "editMode": "inherited",
+                    "actionConfiguration": {
+                      "_type": "action-config",
+                      "actionName": "Execute Script",
+                      "actionOwner": "shesha.common",
+                      "actionArguments": {
+                        "expression": "form.setFieldValue('scriptResult', 'setFieldValue ran');"
+                      }
+                    }
+                  },
+                  {
+                    "id": "btn-btnSetMany",
+                    "itemType": "item",
+                    "sortOrder": 1,
+                    "name": "btnSetMany",
+                    "label": "setFieldsValue",
+                    "itemSubType": "button",
+                    "buttonType": "default",
+                    "editMode": "inherited",
+                    "actionConfiguration": {
+                      "_type": "action-config",
+                      "actionName": "Execute Script",
+                      "actionOwner": "shesha.common",
+                      "actionArguments": {
+                        "expression": "form.setFieldsValue({ scriptResult: 'setFieldsValue ran', source: 'written by script' });"
+                      }
+                    }
+                  },
+                  {
+                    "id": "btn-btnThrow",
+                    "itemType": "item",
+                    "sortOrder": 2,
+                    "name": "btnThrow",
+                    "label": "Throw",
+                    "itemSubType": "button",
+                    "buttonType": "default",
+                    "editMode": "inherited",
+                    "actionConfiguration": {
+                      "_type": "action-config",
+                      "actionName": "Execute Script",
+                      "actionOwner": "shesha.common",
+                      "actionArguments": {
+                        "expression": "throw new Error('deliberate failure');"
+                      },
+                      "onFail": {
+                        "_type": "action-config",
+                        "actionName": "Show Message",
+                        "actionOwner": "shesha.common",
+                        "actionArguments": {
+                          "message": "{{actionError.message}}",
+                          "type": "error"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "sepStyle",
+            "type": "sectionSeparator",
+            "propertyName": "sepStyle",
+            "componentName": "sepStyle",
+            "label": "Style expressions",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 0,
+            "showLabel": true
+          },
+          {
+            "id": "styleCard",
+            "type": "container",
+            "propertyName": "styleCard",
+            "componentName": "styleCard",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+            "components": [
+              {
+                "id": "styleDemo",
+                "type": "text",
+                "propertyName": "styleDemo",
+                "componentName": "styleDemo",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "styleCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "padding": "none",
+                "content": "This line turns green once the source field is not empty",
+                "style": "return { fontSize: 15, fontWeight: '600', color: (data?.source ?? '').length ? '#16A34A' : '#6B7280' };"
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          }
+        ],
+        "direction": "vertical",
+        "justifyContent": "left",
+        "overflow": "scroll"
+      }
+    ],
+    "formSettings": {
+      "layout": "horizontal",
+      "colon": true,
+      "labelCol": {
+        "span": 6
+      },
+      "wrapperCol": {
+        "span": 18
+      },
+      "version": 7,
+      "access": null,
+      "permissions": null,
+      "dataLoaderType": "none",
+      "dataSubmitterType": "none"
+    }
+  }
+}

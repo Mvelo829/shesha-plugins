@@ -1,6 +1,6 @@
 ---
 name: create-mobile-app
-description: Scaffolds a new Shesha mobile application by running `npx sheshamobile-create`. Use when the user asks to create, scaffold, or generate a new mobile app using the Shesha mobile framework. Collects all required parameters via conversation with validation before running the command.
+description: Scaffolds a new Shesha mobile application by running `npx sheshamobile-create`. Use when the user asks to create, scaffold, or generate a new mobile app using the Shesha mobile framework. Collects all required parameters via conversation with validation before running the command. This skill scaffolds the app only; to build or edit the mobile forms (screens) the app renders, use shesha-mobile-form-edit or create-mobile-crud-form.
 ---
 
 # Create Mobile App

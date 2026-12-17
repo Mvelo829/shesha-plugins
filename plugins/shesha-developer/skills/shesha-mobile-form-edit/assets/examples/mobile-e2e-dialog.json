@@ -1,0 +1,148 @@
+{
+  "id": "Boxfusion.SheshaFunctionalTests.Common/mobile-e2e-dialog",
+  "module": "Boxfusion.SheshaFunctionalTests.Common",
+  "name": "mobile-e2e-dialog",
+  "label": "E2E Dialog",
+  "description": "Mobile E2E: E2E Dialog",
+  "versionNo": 1,
+  "versionStatus": 3,
+  "modelType": null,
+  "markup": {
+    "components": [
+      {
+        "id": "modalContainer",
+        "type": "container",
+        "propertyName": "modalContainer",
+        "componentName": "modalContainer",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 6,
+        "style": "return { gap: 14, padding: 4 };",
+        "components": [
+          {
+            "id": "prompt",
+            "type": "text",
+            "propertyName": "prompt",
+            "componentName": "prompt",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "modalContainer",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 2,
+            "contentDisplay": "content",
+            "textType": "span",
+            "style": "return { fontSize: 13, color: '#6B7280', lineHeight: 18 };",
+            "padding": "none",
+            "content": "Enter a reason. OK returns it to the calling form; Cancel returns nothing."
+          },
+          {
+            "id": "reason",
+            "type": "textField",
+            "propertyName": "reason",
+            "componentName": "reason",
+            "label": "Reason",
+            "labelAlign": "right",
+            "parentId": "modalContainer",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 5,
+            "textType": "text",
+            "placeholder": "Reason",
+            "hideLabel": true,
+            "validate": {
+              "required": true,
+              "message": "A reason is required"
+            }
+          },
+          {
+            "id": "dialogButtons",
+            "type": "buttonGroup",
+            "propertyName": "dialogButtons",
+            "componentName": "dialogButtons",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "modalContainer",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 10,
+            "isInline": true,
+            "items": [
+              {
+                "id": "btn-btnCancel",
+                "itemType": "item",
+                "sortOrder": 0,
+                "name": "btnCancel",
+                "label": "Cancel",
+                "itemSubType": "button",
+                "buttonType": "default",
+                "editMode": "inherited",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Execute Script",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "expression": "mobile.closeDialog();"
+                  }
+                }
+              },
+              {
+                "id": "btn-btnOk",
+                "itemType": "item",
+                "sortOrder": 1,
+                "name": "btnOk",
+                "label": "OK",
+                "itemSubType": "button",
+                "buttonType": "primary0",
+                "editMode": "inherited",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Validate",
+                  "actionOwner": "shesha.form",
+                  "actionArguments": {},
+                  "onSuccess": {
+                    "_type": "action-config",
+                    "actionName": "Execute Script",
+                    "actionOwner": "shesha.common",
+                    "actionArguments": {
+                      "expression": "mobile.closeDialog({ dialogReason: data.reason });"
+                    }
+                  },
+                  "onFail": {
+                    "_type": "action-config",
+                    "actionName": "Show Message",
+                    "actionOwner": "shesha.common",
+                    "actionArguments": {
+                      "message": "A reason is required",
+                      "type": "error"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "vertical",
+        "justifyContent": "left"
+      }
+    ],
+    "formSettings": {
+      "layout": "horizontal",
+      "colon": true,
+      "labelCol": {
+        "span": 6
+      },
+      "wrapperCol": {
+        "span": 18
+      },
+      "version": 7,
+      "access": null,
+      "permissions": null,
+      "dataLoaderType": "none",
+      "dataSubmitterType": "none"
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "id": "__MODULE__/__FORM__",
+  "module": "__MODULE__",
+  "name": "__FORM__",
+  "label": "__FORM_TITLE__",
+  "description": "Mobile create/edit form",
+  "versionNo": 1,
+  "versionStatus": 3,
+  "modelType": "__ENTITY_CLASS__",
+  "markup": {
+    "components": [
+      {
+        "id": "screen",
+        "type": "container",
+        "propertyName": "screen",
+        "componentName": "screen",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 6,
+        "style": "return { flex: 1, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 28, gap: 14 };",
+        "components": [
+          {
+            "id": "sepDetails",
+            "type": "sectionSeparator",
+            "propertyName": "sepDetails",
+            "componentName": "sepDetails",
+            "label": "__SECTION_TITLE__",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 0
+          },
+          {
+            "id": "detailsCard",
+            "type": "container",
+            "propertyName": "detailsCard",
+            "componentName": "detailsCard",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+            "components": [
+              {
+                "id": "firstName",
+                "type": "textField",
+                "propertyName": "firstName",
+                "componentName": "firstName",
+                "label": "First name",
+                "labelAlign": "right",
+                "parentId": "detailsCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 5,
+                "textType": "text",
+                "placeholder": "e.g. Thandi",
+                "validate": {
+                  "required": true,
+                  "minLength": 2,
+                  "maxLength": 40,
+                  "message": "First name is required"
+                }
+              },
+              {
+                "id": "lastName",
+                "type": "textField",
+                "propertyName": "lastName",
+                "componentName": "lastName",
+                "label": "Last name",
+                "labelAlign": "right",
+                "parentId": "detailsCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 5,
+                "textType": "text",
+                "placeholder": "e.g. Nkosi",
+                "validate": {
+                  "required": true,
+                  "message": "Last name is required"
+                }
+              },
+              {
+                "id": "dateOfBirth",
+                "type": "dateField",
+                "propertyName": "dateOfBirth",
+                "componentName": "dateOfBirth",
+                "label": "Date of birth",
+                "labelAlign": "right",
+                "parentId": "detailsCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 5,
+                "picker": "date",
+                "showTime": false,
+                "dateFormat": "DD/MM/YYYY",
+                "validate": {
+                  "required": true,
+                  "message": "Date of birth is required"
+                }
+              },
+              {
+                "id": "status",
+                "type": "dropdown",
+                "propertyName": "status",
+                "componentName": "status",
+                "label": "Status",
+                "labelAlign": "right",
+                "parentId": "detailsCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 7,
+                "dataSourceType": "values",
+                "valueFormat": "listItem",
+                "placeholder": "Select a status",
+                "values": [
+                  {
+                    "id": "s0",
+                    "label": "Not Started",
+                    "value": "0"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "In Progress",
+                    "value": "1"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Active",
+                    "value": "2"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Cancelled",
+                    "value": "3"
+                  }
+                ],
+                "validate": {
+                  "required": true,
+                  "message": "Status is required"
+                },
+                "useRawValues": true
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "errors",
+            "type": "validationErrors",
+            "propertyName": "errors",
+            "componentName": "errors",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 0
+          },
+          {
+            "id": "formButtons",
+            "type": "buttonGroup",
+            "propertyName": "formButtons",
+            "componentName": "formButtons",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 10,
+            "isInline": true,
+            "items": [
+              {
+                "id": "btn-btnSave",
+                "itemType": "item",
+                "sortOrder": 0,
+                "name": "btnSave",
+                "label": "Save",
+                "itemSubType": "button",
+                "buttonType": "primary",
+                "editMode": "inherited",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionOwner": "shesha.form",
+                  "actionName": "Validate",
+                  "actionArguments": {},
+                  "onSuccess": {
+                    "_type": "action-config",
+                    "actionOwner": "shesha.form",
+                    "actionName": "Submit",
+                    "actionArguments": {},
+                    "onSuccess": {
+                      "_type": "action-config",
+                      "actionOwner": "shesha.common",
+                      "actionName": "Execute Script",
+                      "actionArguments": {
+                        "expression": "message.success('Saved'); mobile.navigateBack();"
+                      }
+                    },
+                    "onFail": {
+                      "_type": "action-config",
+                      "actionOwner": "shesha.common",
+                      "actionName": "Show Message",
+                      "actionArguments": {
+                        "message": "Could not save. Please try again.",
+                        "type": "error"
+                      }
+                    }
+                  },
+                  "onFail": {
+                    "_type": "action-config",
+                    "actionOwner": "shesha.common",
+                    "actionName": "Show Message",
+                    "actionArguments": {
+                      "message": "Some fields need attention",
+                      "type": "error"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "btn-btnCancel",
+                "itemType": "item",
+                "sortOrder": 1,
+                "name": "btnCancel",
+                "label": "Cancel",
+                "itemSubType": "button",
+                "buttonType": "default",
+                "editMode": "inherited",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionOwner": "shesha.common",
+                  "actionName": "Execute Script",
+                  "actionArguments": {
+                    "expression": "mobile.navigateBack();"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "vertical",
+        "justifyContent": "left",
+        "overflow": "scroll"
+      }
+    ],
+    "formSettings": {
+      "layout": "horizontal",
+      "colon": true,
+      "labelCol": {
+        "span": 6
+      },
+      "wrapperCol": {
+        "span": 18
+      },
+      "version": 7,
+      "access": null,
+      "permissions": null,
+      "modelType": "__ENTITY_CLASS__",
+      "dataLoaderType": "gql",
+      "dataLoadersSettings": {
+        "gql": {
+          "endpointType": "default",
+          "fieldsToFetch": [
+            "id",
+            "firstName",
+            "lastName",
+            "dateOfBirth",
+            "status"
+          ]
+        }
+      },
+      "dataSubmitterType": "gql",
+      "dataSubmittersSettings": {
+        "gql": {
+          "endpointType": "default"
+        }
+      }
+    }
+  }
+}

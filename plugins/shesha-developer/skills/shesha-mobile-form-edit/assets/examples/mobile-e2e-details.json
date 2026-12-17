@@ -1,0 +1,448 @@
+{
+  "id": "Boxfusion.SheshaFunctionalTests.Common/mobile-e2e-details",
+  "module": "Boxfusion.SheshaFunctionalTests.Common",
+  "name": "mobile-e2e-details",
+  "label": "E2E Member details",
+  "description": "Mobile E2E: E2E Member details",
+  "versionNo": 1,
+  "versionStatus": 3,
+  "modelType": "Boxfusion.SheshaFunctionalTests.Common.Domain.Domain.Member",
+  "markup": {
+    "components": [
+      {
+        "id": "actions",
+        "type": "buttonGroup",
+        "propertyName": "actions",
+        "componentName": "actions",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 10,
+        "isInline": true,
+        "items": [
+          {
+            "id": "btn-btnStart",
+            "itemType": "item",
+            "sortOrder": 0,
+            "name": "btnStart",
+            "label": "Start",
+            "itemSubType": "button",
+            "buttonType": "default",
+            "editMode": "inherited",
+            "actionConfiguration": {
+              "_type": "action-config",
+              "actionName": "Execute Script",
+              "actionOwner": "shesha.common",
+              "actionArguments": {
+                "expression": "form.setFieldValue('membershipStatus', 1);"
+              },
+              "onSuccess": {
+                "_type": "action-config",
+                "actionName": "Show Message",
+                "actionOwner": "shesha.common",
+                "actionArguments": {
+                  "message": "Moved to In progress",
+                  "type": "success"
+                }
+              }
+            },
+            "hidden": {
+              "_mode": "code",
+              "_code": "return Number(data?.membershipStatus) !== 0;",
+              "_value": false
+            }
+          },
+          {
+            "id": "btn-btnActivate",
+            "itemType": "item",
+            "sortOrder": 1,
+            "name": "btnActivate",
+            "label": "Activate",
+            "itemSubType": "button",
+            "buttonType": "default",
+            "editMode": "inherited",
+            "actionConfiguration": {
+              "_type": "action-config",
+              "actionName": "Execute Script",
+              "actionOwner": "shesha.common",
+              "actionArguments": {
+                "expression": "form.setFieldValue('membershipStatus', 2);"
+              },
+              "onSuccess": {
+                "_type": "action-config",
+                "actionName": "Show Message",
+                "actionOwner": "shesha.common",
+                "actionArguments": {
+                  "message": "Moved to Active",
+                  "type": "success"
+                }
+              }
+            },
+            "hidden": {
+              "_mode": "code",
+              "_code": "return Number(data?.membershipStatus) !== 1;",
+              "_value": false
+            }
+          },
+          {
+            "id": "btn-btnCancel",
+            "itemType": "item",
+            "sortOrder": 2,
+            "name": "btnCancel",
+            "label": "Cancel",
+            "itemSubType": "button",
+            "buttonType": "default",
+            "editMode": "inherited",
+            "actionConfiguration": {
+              "_type": "action-config",
+              "actionName": "Show Dialog",
+              "actionOwner": "shesha.common",
+              "actionArguments": {
+                "formId": {
+                  "name": "mobile-e2e-dialog",
+                  "module": "Boxfusion.SheshaFunctionalTests.Common"
+                },
+                "modalTitle": "Cancel membership",
+                "showModalFooter": false,
+                "formMode": "edit",
+                "formArguments": "return form.data;"
+              }
+            },
+            "hidden": {
+              "_mode": "code",
+              "_code": "return Number(data?.membershipStatus) === 3;",
+              "_value": false
+            }
+          }
+        ]
+      },
+      {
+        "id": "screen",
+        "type": "container",
+        "propertyName": "screen",
+        "componentName": "screen",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 6,
+        "style": "return { flex: 1, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 28, gap: 14 };",
+        "components": [
+          {
+            "id": "headerCard",
+            "type": "container",
+            "propertyName": "headerCard",
+            "componentName": "headerCard",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+            "components": [
+              {
+                "id": "headerRow",
+                "type": "container",
+                "propertyName": "headerRow",
+                "componentName": "headerRow",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "headerCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 6,
+                "style": "return { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 };",
+                "components": [
+                  {
+                    "id": "headerText",
+                    "type": "container",
+                    "propertyName": "headerText",
+                    "componentName": "headerText",
+                    "label": "",
+                    "labelAlign": "right",
+                    "parentId": "headerRow",
+                    "hidden": false,
+                    "isDynamic": false,
+                    "version": 6,
+                    "style": "return { flex: 1, gap: 2 };",
+                    "components": [
+                      {
+                        "id": "headerName",
+                        "type": "text",
+                        "propertyName": "headerName",
+                        "componentName": "headerName",
+                        "label": "",
+                        "labelAlign": "right",
+                        "parentId": "headerText",
+                        "hidden": false,
+                        "isDynamic": false,
+                        "version": 2,
+                        "contentDisplay": "content",
+                        "textType": "span",
+                        "style": "return { fontSize: 22, fontWeight: '700', marginBottom: 2 };",
+                        "padding": "none",
+                        "content": "{{data.firstName}} {{data.lastName}}"
+                      },
+                      {
+                        "id": "headerEmail",
+                        "type": "text",
+                        "propertyName": "headerEmail",
+                        "componentName": "headerEmail",
+                        "label": "",
+                        "labelAlign": "right",
+                        "parentId": "headerText",
+                        "hidden": false,
+                        "isDynamic": false,
+                        "version": 2,
+                        "contentDisplay": "content",
+                        "textType": "span",
+                        "style": "return { fontSize: 12, color: '#6B7280' };",
+                        "padding": "none",
+                        "content": "{{data.emailAddress1}}"
+                      }
+                    ],
+                    "direction": "vertical",
+                    "justifyContent": "left"
+                  },
+                  {
+                    "id": "membershipStatusTag",
+                    "type": "statusTag",
+                    "propertyName": "membershipStatus",
+                    "componentName": "membershipStatusTag",
+                    "label": "",
+                    "labelAlign": "right",
+                    "parentId": "headerRow",
+                    "hidden": false,
+                    "isDynamic": false,
+                    "version": 2,
+                    "valueSource": "form",
+                    "testID": "mobile-e2e-details.statusTag",
+                    "hideLabel": true,
+                    "mappings": "{\n  \"mapping\": [\n    {\n      \"code\": 0,\n      \"text\": \"Not Started\",\n      \"color\": \"#9CA3AF\"\n    },\n    {\n      \"code\": 1,\n      \"text\": \"In Progress\",\n      \"color\": \"#F59E0B\"\n    },\n    {\n      \"code\": 2,\n      \"text\": \"Active\",\n      \"color\": \"#16A34A\"\n    },\n    {\n      \"code\": 3,\n      \"text\": \"Cancelled\",\n      \"color\": \"#DC2626\"\n    }\n  ]\n}",
+                    "style": "return { fontSize: 11, borderRadius: 999, paddingHorizontal: 10 };"
+                  }
+                ],
+                "direction": "vertical",
+                "justifyContent": "left"
+              },
+              {
+                "id": "cancelReason",
+                "type": "text",
+                "propertyName": "cancelReason",
+                "componentName": "cancelReason",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "headerCard",
+                "hidden": {
+                  "_mode": "code",
+                  "_code": "return !data?.dialogReason;",
+                  "_value": false
+                },
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "style": "return { fontSize: 12, color: '#6B7280' };",
+                "padding": "none",
+                "content": "Cancellation reason: {{data.dialogReason}}"
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "detailTabs",
+            "type": "tabs",
+            "propertyName": "detailTabs",
+            "componentName": "detailTabs",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 3,
+            "tabType": "outline",
+            "position": "top",
+            "tabs": [
+              {
+                "id": "tab-summary",
+                "key": "tab-summary",
+                "name": "summary",
+                "title": "Summary",
+                "editMode": "inherited",
+                "icon": "ProfileOutlined",
+                "components": [
+                  {
+                    "id": "summaryCard",
+                    "type": "container",
+                    "propertyName": "summaryCard",
+                    "componentName": "summaryCard",
+                    "label": "",
+                    "labelAlign": "right",
+                    "parentId": "tab-summary",
+                    "hidden": false,
+                    "isDynamic": false,
+                    "version": 6,
+                    "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+                    "components": [
+                      {
+                        "id": "membershipStatus",
+                        "type": "dropdown",
+                        "propertyName": "membershipStatus",
+                        "componentName": "membershipStatus",
+                        "label": "Membership status",
+                        "labelAlign": "right",
+                        "parentId": "summaryCard",
+                        "hidden": false,
+                        "isDynamic": false,
+                        "version": 7,
+                        "dataSourceType": "values",
+                        "valueFormat": "listItem",
+                        "placeholder": "Select a status",
+                        "values": [
+                          {
+                            "id": "s0",
+                            "label": "Not Started",
+                            "value": 0
+                          },
+                          {
+                            "id": "s1",
+                            "label": "In Progress",
+                            "value": 1
+                          },
+                          {
+                            "id": "s2",
+                            "label": "Active",
+                            "value": 2
+                          },
+                          {
+                            "id": "s3",
+                            "label": "Cancelled",
+                            "value": 3
+                          }
+                        ]
+                      },
+                      {
+                        "id": "statusHint",
+                        "type": "text",
+                        "propertyName": "statusHint",
+                        "componentName": "statusHint",
+                        "label": "",
+                        "labelAlign": "right",
+                        "parentId": "summaryCard",
+                        "hidden": false,
+                        "isDynamic": false,
+                        "version": 2,
+                        "contentDisplay": "content",
+                        "textType": "span",
+                        "style": "return { fontSize: 12, color: '#6B7280' };",
+                        "padding": "none",
+                        "content": "Changing this re-evaluates the buttons above."
+                      }
+                    ],
+                    "direction": "vertical",
+                    "justifyContent": "left"
+                  }
+                ]
+              },
+              {
+                "id": "tab-contact",
+                "key": "tab-contact",
+                "name": "contact",
+                "title": "Contact",
+                "editMode": "inherited",
+                "icon": "PhoneOutlined",
+                "components": [
+                  {
+                    "id": "contactSubForm",
+                    "type": "subForm",
+                    "propertyName": "contactSubForm",
+                    "componentName": "contactSubForm",
+                    "label": "",
+                    "labelAlign": "right",
+                    "parentId": "tab-contact",
+                    "hidden": false,
+                    "isDynamic": false,
+                    "version": 3,
+                    "dataSource": "form",
+                    "apiMode": "entityName",
+                    "labelCol": 8,
+                    "wrapperCol": 16,
+                    "formId": {
+                      "name": "mobile-e2e-details-subform",
+                      "module": "Boxfusion.SheshaFunctionalTests.Common"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "tab-notes",
+                "key": "tab-notes",
+                "name": "notes",
+                "title": "Notes",
+                "editMode": "inherited",
+                "icon": "EditOutlined",
+                "scrollable": false,
+                "components": [
+                  {
+                    "id": "notesCard",
+                    "type": "container",
+                    "propertyName": "notesCard",
+                    "componentName": "notesCard",
+                    "label": "",
+                    "labelAlign": "right",
+                    "parentId": "tab-notes",
+                    "hidden": false,
+                    "isDynamic": false,
+                    "version": 6,
+                    "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+                    "components": [
+                      {
+                        "id": "memberNotes",
+                        "type": "textArea",
+                        "propertyName": "memberNotes",
+                        "componentName": "memberNotes",
+                        "label": "Notes",
+                        "labelAlign": "right",
+                        "parentId": "notesCard",
+                        "hidden": false,
+                        "isDynamic": false,
+                        "version": 4,
+                        "placeholder": "Notes stay on the device — nothing is submitted."
+                      }
+                    ],
+                    "direction": "vertical",
+                    "justifyContent": "left"
+                  }
+                ]
+              }
+            ],
+            "style": "return { flex: 1, minHeight: 420 };"
+          }
+        ],
+        "direction": "vertical",
+        "justifyContent": "left",
+        "overflow": "scroll"
+      }
+    ],
+    "formSettings": {
+      "layout": "horizontal",
+      "colon": true,
+      "labelCol": {
+        "span": 6
+      },
+      "wrapperCol": {
+        "span": 18
+      },
+      "version": 7,
+      "access": null,
+      "permissions": null,
+      "dataLoaderType": "none",
+      "dataSubmitterType": "none"
+    }
+  }
+}

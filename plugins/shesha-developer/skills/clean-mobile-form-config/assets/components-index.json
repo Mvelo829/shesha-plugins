@@ -1,0 +1,1287 @@
+{
+ "_meta": {
+  "version": 1,
+  "source": "sheshamobile-framework packages/designer (branch merge-0.43.0)",
+  "generatedBy": "hand+code verification",
+  "note": "Types verified from `type:` in components/*/index.tsx (50 types). Props = interface.ts members cross-checked against reads in each component directory; unread ones are flagged in notes. Group is the first registry group (map and datatable.quickSearch are registered twice). version = value seen in apps/example/e2e-forms/*.json, except iconPicker/button (explicit in providers/forms/utils/placeholder.ts); null = never seen. Every property may be a property-setting object {_mode:\"code\"|\"value\",_code,_value}; base script props: style, customEnabled, and hidden in code mode. Static hidden:true and visibility No/Removed are pre-filtered only through components/items/childItems, not inside tabs/steps/columns."
+ },
+ "baseProps": [
+  "id",
+  "type",
+  "componentName",
+  "propertyName",
+  "context",
+  "parentId",
+  "label",
+  "labelAlign",
+  "hideLabel",
+  "description",
+  "hidden",
+  "visibility",
+  "customVisibility",
+  "customEnabled",
+  "editMode",
+  "permissions",
+  "isDynamic",
+  "version",
+  "validate",
+  "style",
+  "desktop",
+  "tablet",
+  "mobile",
+  "device",
+  "testID",
+  "className",
+  "settingsValidationErrors"
+ ],
+ "deadProps": {
+  "customVisibility": "declared but never read on mobile; use hidden {_mode:\"code\",_code,_value}",
+  "formSettings.labelCol": "ignored on mobile",
+  "formSettings.wrapperCol": "ignored on mobile",
+  "formSettings.layout": "ignored on mobile",
+  "formSettings.colon": "ignored on mobile",
+  "formSettings.size": "ignored on mobile",
+  "formSettings.onInitialized": "ignored on mobile",
+  "formSettings.onDataLoaded": "ignored on mobile",
+  "formSettings.onUpdate": "ignored on mobile",
+  "labelAlign": "ignored by the Sha components (labels render above inputs); only the rating style references it",
+  "textField.onFocusCustom": "typed, never read",
+  "textField.onBlurCustom": "typed, never read",
+  "textArea.onFocusCustom": "typed, never read",
+  "textArea.onBlurCustom": "typed, never read",
+  "textArea.initialValue": "typed, never read (textField reads it)",
+  "dateField.timeFormat": "typed, never read",
+  "dateField.defaultToMidnight": "in e2e samples only; no code reads it",
+  "dateField.resolveToUTC": "in e2e samples only; no code reads it",
+  "datatableContext.dataFetchingMode": "typed, never read",
+  "wizard.doneButtonText": "typed, never read",
+  "wizard.cancelButtonText": "typed, never read",
+  "wizard.allowCancel": "typed, never read",
+  "switch.onChangeCustom": "switch writes via setFormState; the script is never run",
+  "checkbox.title": "seen in samples; the hook uses label",
+  "sectionSeparator.showLabel": "seen in samples; not typed or read",
+  "subForm.labelCol": "seen in samples; ignored",
+  "subForm.wrapperCol": "seen in samples; ignored"
+ },
+ "typeAliases": {
+  "counter": "numberField",
+  "numberInput": "numberField",
+  "rating": "rate",
+  "fileListUpload": "attachmentsEditor",
+  "dataTable": "datatable",
+  "dataList": "datalist",
+  "dropDown": "dropdown",
+  "autoComplete": "autocomplete",
+  "entityPicker": "autocomplete",
+  "entityReference": "autocomplete",
+  "datePicker": "dateField",
+  "dateTimePicker": "dateField",
+  "dataTableContext": "datatableContext",
+  "dataTableQuickSearch": "datatable.quickSearch",
+  "quickSearch": "datatable.quickSearch",
+  "collapsible": "collapsiblePanel",
+  "steps": "wizard",
+  "textfield": "textField",
+  "textarea": "textArea",
+  "checkboxGroup": null,
+  "richText": null,
+  "chart": null,
+  "codeEditor": null,
+  "colorPicker": null,
+  "slider": null,
+  "dynamicView": null,
+  "editableTagGroup": null,
+  "keyInformationBar": null,
+  "pagination": null,
+  "queryBuilder": null,
+  "propertyAutocomplete": null,
+  "childDataTable": null,
+  "modal": null,
+  "card": null,
+  "list": null,
+  "icon": null,
+  "loader": null
+ },
+ "components": {
+  "alert": {
+   "name": "Alert",
+   "group": "Basic",
+   "kind": "output",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 4,
+   "props": [
+    "alertType",
+    "text",
+    "description",
+    "showIcon",
+    "closable",
+    "icon"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "alertType is success|info|warning|error (default info). closable is typed but never read."
+  },
+  "autocomplete": {
+   "name": "Autocomplete",
+   "group": "Basic",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "dataSourceType",
+    "dataSourceUrl",
+    "mode",
+    "entityTypeShortAlias",
+    "entityDisplayProperty",
+    "validate",
+    "disableSearch",
+    "filter",
+    "quickviewEnabled",
+    "quickviewGetEntityUrl",
+    "quickviewDisplayPropertyName",
+    "quickviewWidth",
+    "defaultValue",
+    "useRawValues",
+    "size",
+    "placeholder",
+    "keyPropName",
+    "valuePropName",
+    "defaultPageSize",
+    "onChangeCustom",
+    "queryParams",
+    "fields"
+   ],
+   "scriptProps": [
+    "onChangeCustom"
+   ],
+   "mustacheProps": [],
+   "notes": "dataSourceType is entitiesList|url; set useRawValues:true to store the key instead of the option object. Typed but never read: mode, validate, disableSearch, quickview*, defaultValue, size."
+  },
+  "button": {
+   "name": "Button",
+   "group": "Basic",
+   "kind": "action",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 7,
+   "props": [
+    "name",
+    "itemType",
+    "sortOrder",
+    "itemSubType",
+    "dynamicItemsConfiguration",
+    "icon",
+    "iconPosition",
+    "buttonType",
+    "actionConfiguration",
+    "selected",
+    "danger",
+    "tooltip",
+    "size",
+    "block",
+    "backgroundColor",
+    "color",
+    "borderColor",
+    "borderStyle",
+    "fontSize",
+    "fontWeight",
+    "borderWidth",
+    "borderRadius",
+    "width",
+    "height",
+    "childItems",
+    "hideWhenEmpty"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "version 7 is the value in the framework placeholder form (no e2e sample). Typed but never read by the button itself: sortOrder, itemSubType, dynamicItemsConfiguration, selected, tooltip, block, hideWhenEmpty (item props are consumed by buttonGroup)."
+  },
+  "buttonGroup": {
+   "name": "Button Group",
+   "group": "Basic",
+   "kind": "action",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 10,
+   "props": [
+    "items",
+    "size",
+    "spaceSize",
+    "isInline"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "items are button objects (itemType:\"item\", name, label, buttonType, actionConfiguration, itemSubType) and are NOT components; static visibility/hidden on items is filtered. spaceSize and isInline are typed but never read."
+  },
+  "checkbox": {
+   "name": "Checkbox",
+   "group": "Basic",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 0,
+   "props": [
+    "defaultValue",
+    "hideLabel",
+    "validate",
+    "onChangeCustom"
+   ],
+   "scriptProps": [
+    "onChangeCustom"
+   ],
+   "mustacheProps": [],
+   "notes": "Caption comes from label (a \"title\" prop in samples is ignored). onChangeCustom is run by the shared binding pipeline though not typed in the interface."
+  },
+  "numberField": {
+   "name": "Counter",
+   "group": "Basic",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "defaultValue",
+    "stepNumeric",
+    "value",
+    "validate",
+    "onChangeCustom"
+   ],
+   "scriptProps": [
+    "onChangeCustom"
+   ],
+   "mustacheProps": [],
+   "notes": "Renders a stepper (ShaCounter), not a numeric text box; use textField textType:\"number\" for that. validate only honours minValue/maxValue."
+  },
+  "dateField": {
+   "name": "Date Field",
+   "group": "Basic",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 5,
+   "props": [
+    "labelText",
+    "picker",
+    "dateFormat",
+    "timeFormat",
+    "date",
+    "placeholder",
+    "mode",
+    "showTime",
+    "size",
+    "disabledDateMode",
+    "disabledDateTemplate",
+    "simple",
+    "validate",
+    "onChangeCustom"
+   ],
+   "scriptProps": [
+    "onChangeCustom",
+    "disabledDateTemplate"
+   ],
+   "mustacheProps": [],
+   "notes": "mode is date|time|datetime (datetime when showTime). timeFormat is typed but never read; defaultToMidnight/resolveToUTC appear in e2e inputs but no code reads them."
+  },
+  "datatable.quickSearch": {
+   "name": "DataTable Quick Search",
+   "group": "Basic",
+   "kind": "data",
+   "container": null,
+   "requiresAncestor": "datatableContext",
+   "version": 1,
+   "props": [],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "No settings props; binds to the surrounding datatableContext search. Also listed in the Datatable group."
+  },
+  "dropdown": {
+   "name": "Dropdown",
+   "group": "Basic",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 7,
+   "props": [
+    "dataSourceType",
+    "values",
+    "referenceListId",
+    "defaultValue",
+    "hideLabel",
+    "hideBorder",
+    "mode",
+    "textStyle",
+    "arrowIconStyle",
+    "dropDownContainerStyle",
+    "onChangeCustom",
+    "filter",
+    "placeholder",
+    "valueFormat",
+    "useRawValues",
+    "keyPropName",
+    "labelCustomJs",
+    "incomeCustomJs",
+    "outcomeCustomJs"
+   ],
+   "scriptProps": [
+    "onChangeCustom",
+    "textStyle",
+    "arrowIconStyle",
+    "dropDownContainerStyle"
+   ],
+   "mustacheProps": [
+    "labelCustomJs",
+    "incomeCustomJs",
+    "outcomeCustomJs"
+   ],
+   "notes": "dataSourceType is values|referenceList; without useRawValues:true the option object {id,label,value} is written, not the scalar. mode is typed but never read."
+  },
+  "statistic": {
+   "name": "Statistic",
+   "group": "Basic",
+   "kind": "output",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "title",
+    "prefix",
+    "suffix",
+    "valueStyle"
+   ],
+   "scriptProps": [
+    "valueStyle"
+   ],
+   "mustacheProps": [],
+   "notes": "Value comes from the bound property; prefix/suffix are icon names."
+  },
+  "switch": {
+   "name": "Switch",
+   "group": "Basic",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 0,
+   "props": [
+    "size"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "Writes through setFormState, so onChangeCustom is NOT run. size is typed but never read."
+  },
+  "tabs": {
+   "name": "Tabs",
+   "group": "Basic",
+   "kind": "layout",
+   "container": {
+    "slot": "tabs",
+    "childParent": "tabs[].id"
+   },
+   "requiresAncestor": null,
+   "version": 3,
+   "props": [
+    "tabs",
+    "tabType",
+    "position",
+    "size"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "Each tab {id,key,name,title,icon,sortOrder,scrollable,components}; children parentId = the tab id. position is top|bottom only; size and tab.sortOrder are never read, and static visibility/permissions on tab children are not pre-filtered."
+  },
+  "textArea": {
+   "name": "TextArea",
+   "group": "Basic",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 4,
+   "props": [
+    "placeholder",
+    "description",
+    "initialValue",
+    "passEmptyStringByDefault",
+    "hideLabel",
+    "readOnly",
+    "hideBorder",
+    "onChangeCustom",
+    "onFocusCustom",
+    "onBlurCustom",
+    "validate",
+    "quickviewWidth",
+    "size",
+    "customEnabled",
+    "autoSize",
+    "textType",
+    "prefix",
+    "suffix"
+   ],
+   "scriptProps": [
+    "onChangeCustom",
+    "customEnabled"
+   ],
+   "mustacheProps": [],
+   "notes": "Hook reads only placeholder, hideLabel, validate, customEnabled, editMode, style, onChangeCustom and size (from desktop.size). Everything else typed is dead (description, initialValue, readOnly, hideBorder, onFocus/BlurCustom, autoSize, textType, prefix, suffix)."
+  },
+  "textField": {
+   "name": "Text field",
+   "group": "Basic",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 5,
+   "props": [
+    "textType",
+    "placeholder",
+    "description",
+    "prefix",
+    "suffix",
+    "prefixIcon",
+    "suffixIcon",
+    "initialValue",
+    "passEmptyStringByDefault",
+    "hideLabel",
+    "readOnly",
+    "hideBorder",
+    "onChangeCustom",
+    "onFocusCustom",
+    "onBlurCustom",
+    "validate",
+    "quickviewWidth",
+    "size",
+    "customEnabled"
+   ],
+   "scriptProps": [
+    "onChangeCustom",
+    "customEnabled"
+   ],
+   "mustacheProps": [
+    "initialValue"
+   ],
+   "notes": "A non-empty initialValue always wins as the displayed value; textType email|number|password|text|default picks the keyboard. onFocusCustom/onBlurCustom are never read; other unread props (placeholder, readOnly, hideBorder) only pass through to the input."
+  },
+  "text": {
+   "name": "Text",
+   "group": "Basic",
+   "kind": "output",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 2,
+   "props": [
+    "code",
+    "copyable",
+    "delete",
+    "ellipsis",
+    "mark",
+    "italic",
+    "underline",
+    "level",
+    "textType",
+    "content",
+    "contentDisplay",
+    "color",
+    "contentType",
+    "strong",
+    "fontWeight",
+    "fontSize",
+    "backgroundColor",
+    "padding",
+    "dataType",
+    "dateFormat",
+    "numberFormat",
+    "textAlign",
+    "disabled"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [
+    "content"
+   ],
+   "notes": "contentDisplay:\"content\" renders the mustache content; unset shows the bound value. code, mark and disabled are typed but never read."
+  },
+  "toolbar": {
+   "name": "Toolbar",
+   "group": "Basic",
+   "kind": "action",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "items",
+    "title",
+    "pathId"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "Deprecated in code; use buttonGroup. items are button objects, not components."
+  },
+  "radio": {
+   "name": "Radio",
+   "group": "Basic",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "labelText",
+    "direction",
+    "description",
+    "items",
+    "dataSourceType",
+    "dataSourceUrl",
+    "referenceListId",
+    "defaultValue",
+    "hideLabel",
+    "onChangeCustom"
+   ],
+   "scriptProps": [
+    "onChangeCustom"
+   ],
+   "mustacheProps": [],
+   "notes": "dataSourceType is values|referenceList|url; items [{id?,label,value}]. description and dataSourceUrl are typed but never read, so the url source is not usable."
+  },
+  "rate": {
+   "name": "Rating",
+   "group": "Basic",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "count",
+    "icon",
+    "onChangeCustom"
+   ],
+   "scriptProps": [
+    "onChangeCustom"
+   ],
+   "mustacheProps": [],
+   "notes": "Registered type is rate, not rating. icon is typed but never read."
+  },
+  "validationErrors": {
+   "name": "Validation Errors",
+   "group": "Basic",
+   "kind": "output",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 0,
+   "props": [
+    "errors",
+    "containerStyle",
+    "innerContainerStyle"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "Shows form-level validation errors; samples carry no extra props."
+  },
+  "link": {
+   "name": "Link",
+   "group": "Basic",
+   "kind": "output",
+   "container": {
+    "slot": "components",
+    "childParent": "link id (only when hasChildren)"
+   },
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "direction",
+    "target",
+    "justifyContent",
+    "content",
+    "hasChildren",
+    "href",
+    "components"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [
+    "content",
+    "href"
+   ],
+   "notes": "content/href are mustache; children render only when hasChildren is true. direction, target and justifyContent are typed but never read."
+  },
+  "map": {
+   "name": "Map",
+   "group": "Basic",
+   "kind": "output",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "description",
+    "latitude",
+    "longitude",
+    "customIcon",
+    "icon",
+    "color",
+    "mapType",
+    "defaultZoom",
+    "allowFullscreen",
+    "layers"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "mapType is single|layers; layers[] items {id,name,label,icon,iconColor,iconSize,dataSource,entityType,customUrl,useQuickView,quickViewForm,filters}. Needs apiKeys.mapbox; layer sortOrder/allowChangeVisibility/visible are never read. Also listed in Enterprise."
+  },
+  "progress": {
+   "name": "Progress",
+   "group": "Basic",
+   "kind": "output",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "label",
+    "percent",
+    "strokeColor",
+    "strokeLinecap",
+    "trailColor",
+    "hideLabel",
+    "progressType",
+    "strokeWidth",
+    "showInfo",
+    "width",
+    "status",
+    "circleStrokeColor"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "progressType is dashboard|circle|line (default line); percent falls back to the bound value. strokeLinecap and status are typed but never read."
+  },
+  "address": {
+   "name": "Address",
+   "group": "Advanced",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "placeholder",
+    "googleMapsApiKey",
+    "countryRestriction",
+    "debounce",
+    "minCharactersSearch",
+    "latPriority",
+    "lngPriority",
+    "radiusPriority",
+    "prefix",
+    "showPriorityBounds",
+    "onChangeCustom",
+    "onSelectCustom"
+   ],
+   "scriptProps": [
+    "onChangeCustom",
+    "onSelectCustom"
+   ],
+   "mustacheProps": [],
+   "notes": "Google Places; needs apiKeys.googlePlaces. onSelectCustom receives {lat,lng,address}."
+  },
+  "calendar": {
+   "name": "Calendar",
+   "group": "Advanced",
+   "kind": "data",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "items",
+    "displayPeriod",
+    "minDate",
+    "maxDate",
+    "height",
+    "externalStartDate",
+    "externalEndDate",
+    "dummyEventColor",
+    "locale",
+    "weekStartsOn",
+    "ampm",
+    "onSlotClick",
+    "onViewChange"
+   ],
+   "scriptProps": [
+    "externalStartDate",
+    "externalEndDate"
+   ],
+   "mustacheProps": [],
+   "notes": "items are layers {id,name,label,dataSource entity|custom,entityType,customUrl,startTime,endTime,title,color,onSelect,onDblClick,...}; layer title is a mustache evaluated against the event. displayPeriod values: month|week|work_week|day|agenda|3days."
+  },
+  "fileUpload": {
+   "name": "File Upload",
+   "group": "Advanced",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "ownerId",
+    "ownerType",
+    "ownerName",
+    "propertyName",
+    "filesCategory",
+    "allowDelete",
+    "allowReplace",
+    "allowUpload",
+    "allowedFileTypes",
+    "isDragger",
+    "listType",
+    "layout",
+    "hideFileName",
+    "downloadZip"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "allowedFileTypes values: image/*, audio/*, video/*, application/pdf, */*, public.item. ownerName, allowReplace, allowUpload, listType, layout, hideFileName, downloadZip are typed but never read."
+  },
+  "attachmentsEditor": {
+   "name": "File List Upload",
+   "group": "Advanced",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "ownerId",
+    "ownerType",
+    "ownerName",
+    "propertyName",
+    "filesCategory",
+    "allowDelete",
+    "allowReplace",
+    "allowUpload",
+    "allowedFileTypes",
+    "isDragger",
+    "listType",
+    "layout",
+    "hideFileName",
+    "downloadZip",
+    "onFileChanged"
+   ],
+   "scriptProps": [
+    "onFileChanged"
+   ],
+   "mustacheProps": [],
+   "notes": "The only registered file-list type (fileListUpload renders nothing). Same unread props as fileUpload except ownerName, which this hook reads."
+  },
+  "iconPicker": {
+   "name": "Icon",
+   "group": "Advanced",
+   "kind": "output",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 3,
+   "props": [
+    "customIcon",
+    "color",
+    "customColor",
+    "fontSize",
+    "defaultValue"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "defaultValue is the icon name. version 3 is from the framework placeholder form; customIcon and customColor are never read."
+  },
+  "image": {
+   "name": "Image",
+   "group": "Advanced",
+   "kind": "output",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "height",
+    "width",
+    "url",
+    "storedFileId",
+    "dataSource",
+    "base64"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "dataSource is url|storedFileId|base64; falls back to the bound value."
+  },
+  "notes": {
+   "name": "Notes",
+   "group": "Advanced",
+   "kind": "data",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "pathId",
+    "ownerId",
+    "ownerType",
+    "hidden",
+    "disabled",
+    "ownerIdExpression",
+    "ownerTypeExpression",
+    "allowDelete"
+   ],
+   "scriptProps": [
+    "ownerIdExpression",
+    "ownerTypeExpression"
+   ],
+   "mustacheProps": [],
+   "notes": "disabled is typed but never read."
+  },
+  "statusTag": {
+   "name": "Status Tag",
+   "group": "Advanced",
+   "kind": "output",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 2,
+   "props": [
+    "mappings",
+    "valueSource",
+    "value",
+    "color",
+    "override"
+   ],
+   "scriptProps": [
+    "value"
+   ],
+   "mustacheProps": [],
+   "notes": "mappings is a JSON STRING {\"mapping\":[{code,text,color}],\"default\":{...}}; valueSource is manual|form."
+  },
+  "timeline": {
+   "name": "Timeline",
+   "group": "Advanced",
+   "kind": "data",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "pathId",
+    "ownerId",
+    "apiSource",
+    "customApiUrl"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "apiSource is typed but never read."
+  },
+  "datatable": {
+   "name": "DataTable",
+   "group": "Datatable",
+   "kind": "data",
+   "container": null,
+   "requiresAncestor": "datatableContext",
+   "version": null,
+   "props": [
+    "items",
+    "selectionMode",
+    "dblClickActionConfiguration",
+    "onRowClick",
+    "noDataIcon",
+    "noDataText",
+    "noDataSecondaryText",
+    "allowDeleteItems",
+    "orientation"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "items are column definitions {id,caption,columnType,propertyName,...}. For mobile lists prefer datalist; selectionMode, noData* , allowDeleteItems and orientation are never read here."
+  },
+  "datatableContext": {
+   "name": "DataTable Context",
+   "group": "Datatable",
+   "kind": "data",
+   "container": {
+    "slot": "components",
+    "childParent": "datatableContext id"
+   },
+   "requiresAncestor": null,
+   "version": 7,
+   "props": [
+    "sourceType",
+    "entityType",
+    "endpoint",
+    "dataFetchingMode",
+    "defaultPageSize",
+    "grouping",
+    "sortMode",
+    "strictSortBy",
+    "strictSortOrder",
+    "standardSorting",
+    "permanentFilter",
+    "disableRefresh",
+    "components"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "sourceType is Entity|Form|Url; permanentFilter is JsonLogic; wrap datalist/quickSearch/tableViewSelector in it. dataFetchingMode is typed but never read."
+  },
+  "tableViewSelector": {
+   "name": "TableView Selector",
+   "group": "Datatable",
+   "kind": "input",
+   "container": null,
+   "requiresAncestor": "datatableContext",
+   "version": 2,
+   "props": [
+    "title",
+    "filters"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "filters [{id,sortOrder,name,expression(JsonLogic),tooltip}]. title is typed but never read."
+  },
+  "datalist": {
+   "name": "DataList",
+   "group": "DataList",
+   "kind": "data",
+   "container": null,
+   "requiresAncestor": "datatableContext",
+   "version": 8,
+   "props": [
+    "items",
+    "orientation",
+    "selectionMode",
+    "listItemWidth",
+    "formId",
+    "formType",
+    "formIdExpression",
+    "formSelectionMode",
+    "actionConfiguration",
+    "dblClickActionConfiguration",
+    "allowDeleteItems",
+    "customListItemWidth",
+    "groupStyle",
+    "noDataIcon",
+    "noDataText",
+    "noDataSecondaryText"
+   ],
+   "scriptProps": [
+    "formIdExpression",
+    "groupStyle"
+   ],
+   "mustacheProps": [],
+   "notes": "Rows render from the separate ListItem form named by formId, not from children. dblClickActionConfiguration also fires on single press; selectionMode is never read."
+  },
+  "collapsiblePanel": {
+   "name": "Collapsible Panel",
+   "group": "Layout",
+   "kind": "layout",
+   "container": {
+    "slot": "panel",
+    "childParent": "header.id / content.id / customHeader.id"
+   },
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "components",
+    "expandIconPosition",
+    "header",
+    "content",
+    "customHeader",
+    "collapsedByDefault",
+    "padding",
+    "marginTop",
+    "marginBottom",
+    "hasCustomHeader",
+    "headerColor",
+    "bodyColor"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [
+    "label"
+   ],
+   "notes": "Children use parentId = content.id (or header.id / customHeader.id), not the panel id. label is mustache-evaluated against the parent form payload."
+  },
+  "columns": {
+   "name": "Columns",
+   "group": "Layout",
+   "kind": "layout",
+   "container": {
+    "slot": "columns",
+    "childParent": "columns[].id"
+   },
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "columns",
+    "padding",
+    "margin"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "Each column {id,flex,offset,push,pull,components}; children parentId = the column id. flex is a weight, not a 24-grid span."
+  },
+  "container": {
+   "name": "Container",
+   "group": "Layout",
+   "kind": "layout",
+   "container": {
+    "slot": "components",
+    "childParent": "container id"
+   },
+   "requiresAncestor": null,
+   "version": 6,
+   "props": [
+    "components",
+    "alignItems",
+    "direction",
+    "justifyContent",
+    "justifyItems",
+    "alignContent",
+    "alignSelf",
+    "wrapperStyle",
+    "display",
+    "flexWrap",
+    "flexDirection",
+    "padding",
+    "margin",
+    "gap",
+    "dataSource",
+    "base64",
+    "overflow",
+    "shadowStyle",
+    "borderWidth",
+    "borderStyle",
+    "borderColor",
+    "borderRadius",
+    "backgroundType",
+    "backgroundColor"
+   ],
+   "scriptProps": [
+    "wrapperStyle"
+   ],
+   "mustacheProps": [],
+   "notes": "Layout is mostly driven by the style script (RN style object); editMode:\"readOnly\" disables the whole subtree. justifyItems, wrapperStyle, dataSource, base64, shadowStyle are typed but never read."
+  },
+  "divider": {
+   "name": "Divider",
+   "group": "Layout",
+   "kind": "layout",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "dividerType",
+    "dashed"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "dividerType is horizontal|vertical."
+  },
+  "drawer": {
+   "name": "Drawer",
+   "group": "Layout",
+   "kind": "layout",
+   "container": {
+    "slot": "components",
+    "childParent": "drawer id"
+   },
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "components",
+    "placement",
+    "width",
+    "height",
+    "showHeader",
+    "showFooter",
+    "showOkayBtn",
+    "showCancelBtn",
+    "okText",
+    "cancelText",
+    "onOkAction",
+    "onCancelAction",
+    "okButtonCustomEnabled",
+    "cancelButtonCustomEnabled"
+   ],
+   "scriptProps": [
+    "okButtonCustomEnabled",
+    "cancelButtonCustomEnabled"
+   ],
+   "mustacheProps": [],
+   "notes": "Deprecated. Opened with component actions \"Open drawer\"/\"Close drawer\" owned by the drawer id."
+  },
+  "sectionSeparator": {
+   "name": "Section Separator",
+   "group": "Layout",
+   "kind": "layout",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 0,
+   "props": [
+    "label",
+    "hidden",
+    "containerStyle",
+    "titleStyle"
+   ],
+   "scriptProps": [
+    "containerStyle",
+    "titleStyle"
+   ],
+   "mustacheProps": [],
+   "notes": "Samples also set showLabel, which is not typed or read; use hideLabel."
+  },
+  "wizard": {
+   "name": "Wizard",
+   "group": "Layout",
+   "kind": "layout",
+   "container": {
+    "slot": "steps",
+    "childParent": "steps[].id"
+   },
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "title",
+    "subTitle",
+    "description",
+    "sortOrder",
+    "labelPlacement",
+    "allowCancel",
+    "cancelButtonText",
+    "nextButtonText",
+    "backButtonText",
+    "doneButtonText",
+    "key",
+    "steps"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "Step props: title, description, nextButtonText, backButtonText, components, before/after{Next,Back,Done,Cancel}ActionConfiguration; children parentId = step id. Never read: subTitle, allowCancel, cancelButtonText, doneButtonText."
+  },
+  "subForm": {
+   "name": "SubForm",
+   "group": "Layout",
+   "kind": "layout",
+   "container": null,
+   "requiresAncestor": null,
+   "version": 3,
+   "props": [
+    "dataSource",
+    "apiMode",
+    "formId",
+    "formSelectionMode",
+    "formType",
+    "entityType",
+    "properties",
+    "getUrl",
+    "postUrl",
+    "putUrl",
+    "queryParams",
+    "onCreated",
+    "onUpdated"
+   ],
+   "scriptProps": [
+    "onCreated",
+    "onUpdated"
+   ],
+   "mustacheProps": [],
+   "notes": "Embeds another form by formId {name,module}; component actions Get/Post/Update form data. labelCol/wrapperCol in samples are ignored."
+  },
+  "tileMenu": {
+   "name": "Tile Menu",
+   "group": "Enterprise",
+   "kind": "action",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "items",
+    "size",
+    "spaceSize",
+    "columns"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "columns is a NUMBER 1-4 (not an array). Items {id,itemType,sortOrder,name,label,icon,style,actionConfiguration,childItems,permissions}; spaceSize is never read."
+  },
+  "workflowStatusBadge": {
+   "name": "Workflow Status Badge",
+   "group": "Workflow",
+   "kind": "workflow",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "status",
+    "statusText"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "Needs a workflow context."
+  },
+  "workflowProgressIndicator": {
+   "name": "Workflow Progress",
+   "group": "Workflow",
+   "kind": "workflow",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "workflowInstanceId",
+    "simple"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "Needs a workflowInstanceId or a surrounding userTaskContext."
+  },
+  "workflowTimeline": {
+   "name": "Workflow Timeline",
+   "group": "Workflow",
+   "kind": "workflow",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "workflowInstanceId"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "Needs a workflowInstanceId or a surrounding userTaskContext."
+  },
+  "userTaskDecisions": {
+   "name": "User Task Decisions",
+   "group": "Workflow",
+   "kind": "workflow",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "workflowInstanceId"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "Renders decision buttons for the current user task."
+  },
+  "workflowMessages": {
+   "name": "Workflow Messages",
+   "group": "Workflow",
+   "kind": "workflow",
+   "container": null,
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "workflowInstanceId",
+    "canCreate"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "Needs a workflowInstanceId or a surrounding userTaskContext."
+  },
+  "userTaskContext": {
+   "name": "User Task Context",
+   "group": "Workflow",
+   "kind": "workflow",
+   "container": {
+    "slot": "components",
+    "childParent": "userTaskContext id"
+   },
+   "requiresAncestor": null,
+   "version": null,
+   "props": [
+    "components",
+    "workflowInstanceId",
+    "todoId"
+   ],
+   "scriptProps": [],
+   "mustacheProps": [],
+   "notes": "Provides workflow context to its children via a nested form rooted at its own id."
+  }
+ }
+}

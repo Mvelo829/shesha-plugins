@@ -1,0 +1,257 @@
+{
+  "id": "__MODULE__/__LIST_FORM__",
+  "module": "__MODULE__",
+  "name": "__LIST_FORM__",
+  "label": "__LIST_TITLE__",
+  "description": "Mobile list: __LIST_TITLE__",
+  "versionNo": 1,
+  "versionStatus": 3,
+  "modelType": "__ENTITY_CLASS__",
+  "markup": {
+    "components": [
+      {
+        "id": "membersContext",
+        "type": "datatableContext",
+        "propertyName": "membersContext",
+        "componentName": "membersContext",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 7,
+        "sourceType": "Url",
+        "entityType": "__ENTITY_CLASS__",
+        "defaultPageSize": 10,
+        "dataFetchingMode": "paging",
+        "sortMode": "standard",
+        "strictSortOrder": "asc",
+        "strictSortBy": "",
+        "permanentFilter": {
+          "and": [
+            {
+              "!!": [
+                {
+                  "var": "firstName"
+                }
+              ]
+            }
+          ]
+        },
+        "components": [
+          {
+            "id": "listHeader",
+            "type": "container",
+            "propertyName": "listHeader",
+            "componentName": "listHeader",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "membersContext",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { paddingHorizontal: 16, paddingTop: 12, gap: 8 };",
+            "components": [
+              {
+                "id": "title",
+                "type": "text",
+                "propertyName": "title",
+                "componentName": "title",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "listHeader",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "Members",
+                "style": "return { fontSize: 22, fontWeight: '700', marginBottom: 2 };",
+                "padding": "none"
+              },
+              {
+                "id": "titleLead",
+                "type": "text",
+                "propertyName": "titleLead",
+                "componentName": "titleLead",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "listHeader",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "Read only. Scroll to page, search to filter, tap a row to open it.",
+                "style": "return { fontSize: 13, color: '#6B7280', lineHeight: 18 };",
+                "padding": "none"
+              },
+              {
+                "id": "search",
+                "type": "datatable.quickSearch",
+                "propertyName": "search",
+                "componentName": "search",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "listHeader",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 1,
+                "items": []
+              },
+              {
+                "id": "views",
+                "type": "tableViewSelector",
+                "propertyName": "views",
+                "componentName": "views",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "listHeader",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "title": "Views",
+                "filters": [
+                  {
+                    "id": "v-all",
+                    "sortOrder": 0,
+                    "name": "All",
+                    "expression": null
+                  },
+                  {
+                    "id": "v-0",
+                    "sortOrder": 1,
+                    "name": "Not started",
+                    "expression": {
+                      "and": [
+                        {
+                          "==": [
+                            {
+                              "var": "membershipStatus"
+                            },
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "v-1",
+                    "sortOrder": 2,
+                    "name": "In progress",
+                    "expression": {
+                      "and": [
+                        {
+                          "==": [
+                            {
+                              "var": "membershipStatus"
+                            },
+                            1
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "v-2",
+                    "sortOrder": 3,
+                    "name": "Active",
+                    "expression": {
+                      "and": [
+                        {
+                          "==": [
+                            {
+                              "var": "membershipStatus"
+                            },
+                            2
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "v-none",
+                    "sortOrder": 4,
+                    "name": "Impossible (empty)",
+                    "expression": {
+                      "and": [
+                        {
+                          "==": [
+                            {
+                              "var": "membershipStatus"
+                            },
+                            99
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "members",
+            "type": "datalist",
+            "propertyName": "members",
+            "componentName": "members",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "membersContext",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 8,
+            "formSelectionMode": "name",
+            "selectionMode": "none",
+            "items": [],
+            "orientation": "vertical",
+            "listItemWidth": 1,
+            "formId": {
+              "name": "__ROW_FORM__",
+              "module": "__MODULE__"
+            },
+            "noDataIcon": "inbox",
+            "noDataText": "No members match",
+            "noDataSecondaryText": "Try a different view or clear the search.",
+            "dblClickActionConfiguration": {
+              "_type": "action-config",
+              "actionName": "Navigate",
+              "actionOwner": "shesha.common",
+              "actionArguments": {
+                "navigationType": "form",
+                "formId": {
+                  "name": "__DETAILS_FORM__",
+                  "module": "__MODULE__"
+                },
+                "queryParameters": [
+                  {
+                    "key": "id",
+                    "value": "{{selectedRow.id}}"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "endpoint": "/api/dynamic/__MODULE__/__ENTITY__/Crud/GetAll"
+      }
+    ],
+    "formSettings": {
+      "layout": "horizontal",
+      "colon": true,
+      "labelCol": {
+        "span": 6
+      },
+      "wrapperCol": {
+        "span": 18
+      },
+      "version": 7,
+      "access": null,
+      "permissions": null,
+      "dataLoaderType": "none",
+      "dataSubmitterType": "none"
+    }
+  }
+}

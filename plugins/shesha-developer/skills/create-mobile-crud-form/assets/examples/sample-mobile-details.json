@@ -1,0 +1,184 @@
+{
+  "id": "__MODULE__/__DETAILS_FORM__",
+  "module": "__MODULE__",
+  "name": "__DETAILS_FORM__",
+  "label": "__DETAILS_TITLE__",
+  "description": "Mobile details form",
+  "versionNo": 1,
+  "versionStatus": 3,
+  "modelType": "__ENTITY_CLASS__",
+  "markup": {
+    "components": [
+      {
+        "id": "screen",
+        "type": "container",
+        "propertyName": "screen",
+        "componentName": "screen",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 6,
+        "style": "return { flex: 1, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 28, gap: 14 };",
+        "components": [
+          {
+            "id": "sepDetails",
+            "type": "sectionSeparator",
+            "propertyName": "sepDetails",
+            "componentName": "sepDetails",
+            "label": "__SECTION_TITLE__",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 0
+          },
+          {
+            "id": "detailsCard",
+            "type": "container",
+            "propertyName": "detailsCard",
+            "componentName": "detailsCard",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+            "components": [
+              {
+                "id": "fullName",
+                "type": "text",
+                "propertyName": "fullName",
+                "componentName": "fullName",
+                "label": "Name",
+                "labelAlign": "right",
+                "parentId": "detailsCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "style": "return { fontSize: 15.5, fontWeight: '600', lineHeight: 21 };",
+                "padding": "none",
+                "content": "{{firstName}} {{lastName}}",
+                "hideLabel": false
+              },
+              {
+                "id": "dateOfBirthText",
+                "type": "text",
+                "propertyName": "dateOfBirthText",
+                "componentName": "dateOfBirthText",
+                "label": "Date of birth",
+                "labelAlign": "right",
+                "parentId": "detailsCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "style": "return { fontSize: 15.5, fontWeight: '600', lineHeight: 21 };",
+                "padding": "none",
+                "content": "{{dateOfBirth}}",
+                "hideLabel": false
+              },
+              {
+                "id": "status",
+                "type": "statusTag",
+                "propertyName": "status",
+                "componentName": "status",
+                "label": "Status",
+                "labelAlign": "right",
+                "parentId": "detailsCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "valueSource": "form",
+                "hideLabel": true,
+                "mappings": "{\n  \"mapping\": [\n    {\n      \"code\": 0,\n      \"text\": \"Not Started\",\n      \"color\": \"#9CA3AF\"\n    },\n    {\n      \"code\": 1,\n      \"text\": \"In Progress\",\n      \"color\": \"#F59E0B\"\n    },\n    {\n      \"code\": 2,\n      \"text\": \"Active\",\n      \"color\": \"#16A34A\"\n    },\n    {\n      \"code\": 3,\n      \"text\": \"Cancelled\",\n      \"color\": \"#DC2626\"\n    }\n  ]\n}",
+                "style": "return { fontSize: 11, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 };"
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "formButtons",
+            "type": "buttonGroup",
+            "propertyName": "formButtons",
+            "componentName": "formButtons",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 10,
+            "isInline": true,
+            "items": [
+              {
+                "id": "btn-btnEdit",
+                "itemType": "item",
+                "sortOrder": 0,
+                "name": "btnEdit",
+                "label": "Edit",
+                "itemSubType": "button",
+                "buttonType": "primary",
+                "editMode": "inherited",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionOwner": "shesha.common",
+                  "actionName": "Navigate",
+                  "actionArguments": {
+                    "navigationType": "form",
+                    "formId": {
+                      "module": "__MODULE__",
+                      "name": "__FORM__"
+                    },
+                    "queryParameters": [
+                      {
+                        "key": "id",
+                        "value": "{{id}}"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "vertical",
+        "justifyContent": "left",
+        "overflow": "scroll"
+      }
+    ],
+    "formSettings": {
+      "layout": "horizontal",
+      "colon": true,
+      "labelCol": {
+        "span": 6
+      },
+      "wrapperCol": {
+        "span": 18
+      },
+      "version": 7,
+      "access": null,
+      "permissions": null,
+      "modelType": "__ENTITY_CLASS__",
+      "dataLoaderType": "gql",
+      "dataLoadersSettings": {
+        "gql": {
+          "endpointType": "default",
+          "fieldsToFetch": [
+            "id",
+            "firstName",
+            "lastName",
+            "dateOfBirth",
+            "status"
+          ]
+        }
+      },
+      "dataSubmitterType": "none"
+    }
+  }
+}

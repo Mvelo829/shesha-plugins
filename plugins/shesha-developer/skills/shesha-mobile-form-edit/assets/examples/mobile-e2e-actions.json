@@ -1,0 +1,319 @@
+{
+  "id": "Boxfusion.SheshaFunctionalTests.Common/mobile-e2e-actions",
+  "module": "Boxfusion.SheshaFunctionalTests.Common",
+  "name": "mobile-e2e-actions",
+  "label": "E2E Actions",
+  "description": "Mobile E2E: E2E Actions",
+  "versionNo": 1,
+  "versionStatus": 3,
+  "modelType": null,
+  "markup": {
+    "components": [
+      {
+        "id": "screen",
+        "type": "container",
+        "propertyName": "screen",
+        "componentName": "screen",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 6,
+        "style": "return { flex: 1, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 28, gap: 14 };",
+        "components": [
+          {
+            "id": "title",
+            "type": "text",
+            "propertyName": "title",
+            "componentName": "title",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 2,
+            "contentDisplay": "content",
+            "textType": "span",
+            "content": "Actions",
+            "style": "return { fontSize: 22, fontWeight: '700', marginBottom: 2 };",
+            "padding": "none"
+          },
+          {
+            "id": "titleLead",
+            "type": "text",
+            "propertyName": "titleLead",
+            "componentName": "titleLead",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 2,
+            "contentDisplay": "content",
+            "textType": "span",
+            "content": "One button per action type, each with a visible outcome.",
+            "style": "return { fontSize: 13, color: '#6B7280', lineHeight: 18 };",
+            "padding": "none"
+          },
+          {
+            "id": "outcomeCard",
+            "type": "container",
+            "propertyName": "outcomeCard",
+            "componentName": "outcomeCard",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+            "components": [
+              {
+                "id": "dialogReasonCaption",
+                "type": "text",
+                "propertyName": "dialogReasonCaption",
+                "componentName": "dialogReasonCaption",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "outcomeCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "Returned by the dialog",
+                "style": "return { fontSize: 12, color: '#6B7280' };",
+                "padding": "none"
+              },
+              {
+                "id": "dialogReason",
+                "type": "text",
+                "propertyName": "dialogReason",
+                "componentName": "dialogReason",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "outcomeCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "content": "{{data.dialogReason}}",
+                "style": "return { fontSize: 15, fontWeight: '600' };",
+                "padding": "none"
+              },
+              {
+                "id": "dialogEmpty",
+                "type": "text",
+                "propertyName": "dialogEmpty",
+                "componentName": "dialogEmpty",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "outcomeCard",
+                "hidden": {
+                  "_mode": "code",
+                  "_code": "return !!data?.dialogReason;",
+                  "_value": false
+                },
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "style": "return { fontSize: 12, color: '#6B7280' };",
+                "padding": "none",
+                "content": "The dialog has not returned a value yet."
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "actionButtons",
+            "type": "buttonGroup",
+            "propertyName": "actionButtons",
+            "componentName": "actionButtons",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 10,
+            "isInline": true,
+            "items": [
+              {
+                "id": "btn-btnDialog",
+                "itemType": "item",
+                "sortOrder": 0,
+                "name": "btnDialog",
+                "label": "Show dialog",
+                "itemSubType": "button",
+                "buttonType": "primary0",
+                "editMode": "inherited",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Show Dialog",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "formId": {
+                      "name": "mobile-e2e-dialog",
+                      "module": "Boxfusion.SheshaFunctionalTests.Common"
+                    },
+                    "modalTitle": "Reason",
+                    "showModalFooter": false,
+                    "formMode": "edit",
+                    "formArguments": "return form.data;"
+                  }
+                }
+              },
+              {
+                "id": "btn-btnNavigate",
+                "itemType": "item",
+                "sortOrder": 1,
+                "name": "btnNavigate",
+                "label": "Navigate",
+                "itemSubType": "button",
+                "buttonType": "default",
+                "editMode": "inherited",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Navigate",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "navigationType": "form",
+                    "formId": {
+                      "name": "mobile-e2e-navigation",
+                      "module": "Boxfusion.SheshaFunctionalTests.Common"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "btn-btnToastOk",
+                "itemType": "item",
+                "sortOrder": 2,
+                "name": "btnToastOk",
+                "label": "Success toast",
+                "itemSubType": "button",
+                "buttonType": "default",
+                "editMode": "inherited",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Show Message",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "message": "That worked",
+                    "type": "success"
+                  }
+                }
+              },
+              {
+                "id": "btn-btnToastErr",
+                "itemType": "item",
+                "sortOrder": 3,
+                "name": "btnToastErr",
+                "label": "Error toast",
+                "itemSubType": "button",
+                "buttonType": "default",
+                "editMode": "inherited",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Show Message",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "message": "That did not work",
+                    "type": "error"
+                  }
+                }
+              },
+              {
+                "id": "btn-btnConfirm",
+                "itemType": "item",
+                "sortOrder": 4,
+                "name": "btnConfirm",
+                "label": "Confirm",
+                "itemSubType": "button",
+                "buttonType": "default",
+                "editMode": "inherited",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Show Confirmation Dialog",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "title": "Are you sure?",
+                    "content": "Nothing is changed either way.",
+                    "okText": "Yes",
+                    "cancelText": "No"
+                  },
+                  "onSuccess": {
+                    "_type": "action-config",
+                    "actionName": "Show Message",
+                    "actionOwner": "shesha.common",
+                    "actionArguments": {
+                      "message": "Confirmed",
+                      "type": "success"
+                    }
+                  },
+                  "onFail": {
+                    "_type": "action-config",
+                    "actionName": "Show Message",
+                    "actionOwner": "shesha.common",
+                    "actionArguments": {
+                      "message": "Cancelled",
+                      "type": "info"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "btn-btnChain",
+                "itemType": "item",
+                "sortOrder": 5,
+                "name": "btnChain",
+                "label": "Chained script",
+                "itemSubType": "button",
+                "buttonType": "default",
+                "editMode": "inherited",
+                "actionConfiguration": {
+                  "_type": "action-config",
+                  "actionName": "Execute Script",
+                  "actionOwner": "shesha.common",
+                  "actionArguments": {
+                    "expression": "form.setFieldValue('dialogReason', 'set by a chained script');"
+                  },
+                  "onSuccess": {
+                    "_type": "action-config",
+                    "actionName": "Show Message",
+                    "actionOwner": "shesha.common",
+                    "actionArguments": {
+                      "message": "Script then message",
+                      "type": "success"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "vertical",
+        "justifyContent": "left",
+        "overflow": "scroll"
+      }
+    ],
+    "formSettings": {
+      "layout": "horizontal",
+      "colon": true,
+      "labelCol": {
+        "span": 6
+      },
+      "wrapperCol": {
+        "span": 18
+      },
+      "version": 7,
+      "access": null,
+      "permissions": null,
+      "dataLoaderType": "none",
+      "dataSubmitterType": "none"
+    }
+  }
+}

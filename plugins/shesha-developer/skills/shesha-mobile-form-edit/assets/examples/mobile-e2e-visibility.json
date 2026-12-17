@@ -1,0 +1,367 @@
+{
+  "id": "Boxfusion.SheshaFunctionalTests.Common/mobile-e2e-visibility",
+  "module": "Boxfusion.SheshaFunctionalTests.Common",
+  "name": "mobile-e2e-visibility",
+  "label": "E2E Visibility",
+  "description": "Mobile E2E: E2E Visibility",
+  "versionNo": 1,
+  "versionStatus": 3,
+  "modelType": null,
+  "markup": {
+    "components": [
+      {
+        "id": "screen",
+        "type": "container",
+        "propertyName": "screen",
+        "componentName": "screen",
+        "label": "",
+        "labelAlign": "right",
+        "parentId": "root",
+        "hidden": false,
+        "isDynamic": false,
+        "version": 6,
+        "style": "return { flex: 1, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 28, gap: 14 };",
+        "components": [
+          {
+            "id": "title",
+            "type": "text",
+            "propertyName": "title",
+            "componentName": "title",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 2,
+            "contentDisplay": "content",
+            "textType": "span",
+            "content": "Visibility & edit state",
+            "style": "return { fontSize: 22, fontWeight: '700', marginBottom: 2 };",
+            "padding": "none"
+          },
+          {
+            "id": "titleLead",
+            "type": "text",
+            "propertyName": "titleLead",
+            "componentName": "titleLead",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 2,
+            "contentDisplay": "content",
+            "textType": "span",
+            "content": "Type “show” in the trigger. Everything below reacts to that one field — no network, no record.",
+            "style": "return { fontSize: 13, color: '#6B7280', lineHeight: 18 };",
+            "padding": "none"
+          },
+          {
+            "id": "triggerCard",
+            "type": "container",
+            "propertyName": "triggerCard",
+            "componentName": "triggerCard",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+            "components": [
+              {
+                "id": "trigger",
+                "type": "textField",
+                "propertyName": "trigger",
+                "componentName": "trigger",
+                "label": "Trigger",
+                "labelAlign": "right",
+                "parentId": "triggerCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 5,
+                "textType": "text",
+                "placeholder": "type: show"
+              },
+              {
+                "id": "triggerEcho",
+                "type": "text",
+                "propertyName": "triggerEcho",
+                "componentName": "triggerEcho",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "triggerCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "style": "return { fontSize: 12, color: '#6B7280' };",
+                "padding": "none",
+                "content": "Current value: {{data.trigger}}"
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "sepStatic",
+            "type": "sectionSeparator",
+            "propertyName": "sepStatic",
+            "componentName": "sepStatic",
+            "label": "Driven by a field",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 0,
+            "showLabel": true
+          },
+          {
+            "id": "fieldCard",
+            "type": "container",
+            "propertyName": "fieldCard",
+            "componentName": "fieldCard",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+            "components": [
+              {
+                "id": "shownByField",
+                "type": "text",
+                "propertyName": "shownByField",
+                "componentName": "shownByField",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "fieldCard",
+                "hidden": {
+                  "_mode": "code",
+                  "_code": "return data?.trigger !== 'show';",
+                  "_value": false
+                },
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "style": "return { fontSize: 15, fontWeight: '600' };",
+                "padding": "none",
+                "content": "Visible — trigger is “show”"
+              },
+              {
+                "id": "hiddenByField",
+                "type": "text",
+                "propertyName": "hiddenByField",
+                "componentName": "hiddenByField",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "fieldCard",
+                "hidden": {
+                  "_mode": "code",
+                  "_code": "return data?.trigger === 'show';",
+                  "_value": false
+                },
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "style": "return { fontSize: 15, fontWeight: '600' };",
+                "padding": "none",
+                "content": "Visible — trigger is not “show”"
+              },
+              {
+                "id": "shownByScript",
+                "type": "text",
+                "propertyName": "shownByScript",
+                "componentName": "shownByScript",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "fieldCard",
+                "hidden": {
+                  "_mode": "code",
+                  "_code": "return (data?.trigger ?? '').length <= 2;",
+                  "_value": false
+                },
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "style": "return { fontSize: 12, color: '#6B7280' };",
+                "padding": "none",
+                "content": "hidden expression — trigger is longer than two characters"
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "sepEdit",
+            "type": "sectionSeparator",
+            "propertyName": "sepEdit",
+            "componentName": "sepEdit",
+            "label": "Edit state",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 0,
+            "showLabel": true
+          },
+          {
+            "id": "editCard",
+            "type": "container",
+            "propertyName": "editCard",
+            "componentName": "editCard",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+            "components": [
+              {
+                "id": "enabledByField",
+                "type": "textField",
+                "propertyName": "enabledByField",
+                "componentName": "enabledByField",
+                "label": "Editable only while trigger is “show”",
+                "labelAlign": "right",
+                "parentId": "editCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 5,
+                "textType": "text",
+                "customEnabled": "return data?.trigger === 'show';"
+              },
+              {
+                "id": "alwaysReadOnly",
+                "type": "textField",
+                "propertyName": "alwaysReadOnly",
+                "componentName": "alwaysReadOnly",
+                "label": "Always read only",
+                "labelAlign": "right",
+                "parentId": "editCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 5,
+                "textType": "text",
+                "editMode": "readOnly",
+                "initialValue": "Read only"
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          },
+          {
+            "id": "sepPerms",
+            "type": "sectionSeparator",
+            "propertyName": "sepPerms",
+            "componentName": "sepPerms",
+            "label": "Permissions",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 0,
+            "showLabel": true
+          },
+          {
+            "id": "permCard",
+            "type": "container",
+            "propertyName": "permCard",
+            "componentName": "permCard",
+            "label": "",
+            "labelAlign": "right",
+            "parentId": "screen",
+            "hidden": false,
+            "isDynamic": false,
+            "version": 6,
+            "style": "return { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, padding: 16, gap: 12 };",
+            "components": [
+              {
+                "id": "permissionGranted",
+                "type": "text",
+                "propertyName": "permissionGranted",
+                "componentName": "permissionGranted",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "permCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "style": "return { fontSize: 15, fontWeight: '600' };",
+                "padding": "none",
+                "content": "Visible — the signed-in user holds this permission",
+                "permissions": [
+                  "Shesha.Users"
+                ]
+              },
+              {
+                "id": "permissionDenied",
+                "type": "text",
+                "propertyName": "permissionDenied",
+                "componentName": "permissionDenied",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "permCard",
+                "hidden": false,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "style": "return { fontSize: 15, fontWeight: '600' };",
+                "padding": "none",
+                "content": "Never visible — permission is never granted",
+                "permissions": [
+                  "MobileE2E.NeverGranted"
+                ]
+              },
+              {
+                "id": "staticallyHidden",
+                "type": "text",
+                "propertyName": "staticallyHidden",
+                "componentName": "staticallyHidden",
+                "label": "",
+                "labelAlign": "right",
+                "parentId": "permCard",
+                "hidden": true,
+                "isDynamic": false,
+                "version": 2,
+                "contentDisplay": "content",
+                "textType": "span",
+                "padding": "none",
+                "content": "Never visible — hidden in markup"
+              }
+            ],
+            "direction": "vertical",
+            "justifyContent": "left"
+          }
+        ],
+        "direction": "vertical",
+        "justifyContent": "left",
+        "overflow": "scroll"
+      }
+    ],
+    "formSettings": {
+      "layout": "horizontal",
+      "colon": true,
+      "labelCol": {
+        "span": 6
+      },
+      "wrapperCol": {
+        "span": 18
+      },
+      "version": 7,
+      "access": null,
+      "permissions": null,
+      "dataLoaderType": "none",
+      "dataSubmitterType": "none"
+    }
+  }
+}
